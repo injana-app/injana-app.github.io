@@ -23,7 +23,7 @@ main{padding-top:20px;padding-bottom:40px}
 .in{padding:14px 18px 18px}.tag{font-size:12px;font-weight:700;color:var(--g)}.card h3{font-size:19px;line-height:1.6}.card:first-child h3{font-size:26px}
 .in p{color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 article{max-width:720px;margin:0 auto;background:#fff;border-radius:22px;overflow:hidden}article .art{height:auto;min-height:180px;max-height:420px}article .body{padding:20px}article h1{font-size:28px;line-height:1.6}
-article .text{white-space:pre-line;overflow-wrap:anywhere;margin:14px 0}.src{font-size:13px;color:var(--mut)}.src a{text-decoration:underline;display:inline-block;margin-inline-end:12px}
+article .text{white-space:pre-line;overflow-wrap:anywhere;margin:14px 0}.lnk{color:var(--g);font-weight:700;text-decoration:underline}.src{font-size:13px;color:var(--mut)}.src a{text-decoration:underline;display:inline-block;margin-inline-end:12px}
 button{font:inherit;border:1px solid #BFD3BF;background:#fff;color:var(--ink);border-radius:99px;padding:6px 18px;margin:14px 0 0}
 .mini{display:block;background:var(--ink);color:#fff;border-radius:18px;padding:16px;margin-top:18px;text-align:center}.mini b{display:block;font-size:22px}.mini div{margin:2px 0 8px}.mini span{color:var(--lime);font-weight:800}
 footer{text-align:center;padding:24px 16px 40px;color:var(--mut);font-size:13px}footer a{text-decoration:underline;margin:0 8px}
@@ -38,13 +38,16 @@ const C={all:'هەمووی',news:'هەواڵ و توێژینەوە',care:'بەخ
 const el=(n,cls,text)=>{const e=document.createElement(n);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const cat=p=>I[p.cat]?p.cat:'care';
 function art(p){if(/^img[/][a-z0-9]+[.]jpg$/.test(p.image)){const i=el('img','art');i.src=p.image;i.alt='';return i}return el('div','art '+cat(p),I[cat(p)])}
+// post text with clickable web addresses and Injana Gul mentions; built from text nodes only
+function rich(t){const d=el('div','text'),re=/(https:[/][/][^\s<>"]+|#?ئینجانە[ ‌_]?گوڵ|@enjanagull)/g;
+  String(t).split(re).forEach((x,i)=>{if(!(i%2)){d.append(x);return}const a=el('a','lnk',x);a.href=x.startsWith('https://')?x:'https://www.instagram.com/enjanagull';a.target='_blank';a.rel='noopener';d.append(a)});return d}
 let P=[],loaded=false;
 function draw(){
   const h=decodeURIComponent(location.hash.slice(1)),m=document.getElementById('main'),post=h.startsWith('p-')&&P.find(p=>'p-'+p.id===h),f=C[h]&&h!=='all'?h:'all';
   document.getElementById('cats').replaceChildren(...Object.keys(C).map(k=>{const a=el('a','',C[k]);a.href='#'+k;if(!post&&k===f)a.setAttribute('aria-current','page');return a}));
   if(post){
     const a=el('article'),b=el('div','body');a.dir='auto';
-    b.append(el('div','tag',C[cat(post)]),el('h1','',post.title),el('small','',post.date),el('div','text',post.body));
+    b.append(el('div','tag',C[cat(post)]),el('h1','',post.title),el('small','',post.date),rich(post.body));
     const src=(post.sources||[]).filter(s=>/^https:[/][/]/.test(s.u));
     if(src.length){const d=el('div','src','سەرچاوەکان: ');src.forEach(s=>{const x=el('a','',s.t);x.href=s.u;x.target='_blank';x.rel='noopener';d.append(x)});b.append(d)}
     const s=el('button','','📤 ناردن');s.onclick=()=>{const u=location.href;if(navigator.share)navigator.share({title:post.title,url:u}).catch(()=>{});else navigator.clipboard.writeText(u).then(()=>{s.textContent='لینکەکە کۆپی کرا'})};
