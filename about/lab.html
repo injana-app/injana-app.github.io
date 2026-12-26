@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src https://generativelanguage.googleapis.com">
+<title>ئینجانە — تاقیگەی Gemini</title>
+<style>
+body{margin:0;background:#F6F8EF;color:#0E2A1A;font-family:system-ui,sans-serif;line-height:1.7}main{max-width:520px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+input,button,.pick{font:inherit;width:100%;box-sizing:border-box;border-radius:14px;border:1px solid #BFD3BF;padding:10px 14px;min-height:48px;background:#fff;color:inherit;text-align:center}
+button,.pick{background:#1B5E2F;color:#fff;border:0;font-weight:700;display:block;cursor:pointer}button:disabled{opacity:.5}
+.alt{background:#fff;color:#1B5E2F;border:1px solid #1B5E2F}.card{background:#fff;border-radius:18px;padding:14px}img{max-width:100%;border-radius:14px}.row{display:flex;gap:8px}
+</style></head><body><main>
+<h2>🧪 تاقیگەی Gemini</h2>
+<div class="card">ئەم پەڕەیە تەنها بۆ تاقیکردنەوەیە. وێنەکان دەنێردرێن بۆ Google، و لە پلانی خۆڕاییدا دەتوانێت بۆ باشترکردنی خزمەتگوزارییەکانی بەکاریان بهێنێت. وێنەی مرۆڤ و شتی تایبەت مەنێرە.</div>
+<div id="login" class="card"><input id="key" type="password" autocomplete="off" dir="ltr" placeholder="Gemini API key"><p>کلیلەکە تەنها لەسەر ئەم مۆبایلە دەمێنێتەوە.</p><button id="save">پاشەکەوتکردن</button></div>
+<div id="work" hidden><label class="pick">📷 وێنە بگرە یان هەڵبژێرە<input id="img" type="file" accept="image/*" hidden></label></div>
+<div id="out"></div>
+<div class="card"><b id="score"></b><div class="row" style="margin-top:8px"><button id="reset" class="alt">سفرکردنەوەی ژمارەکان</button><button id="forget" class="alt">سڕینەوەی کلیل</button></div></div>
+</main><script>
+const MODELS=['gemini-3.8-flash','gemini-3.5-flash-lite'],$=id=>document.getElementById(id);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const el=(n,t,c)=>{const e=document.createElement(n);if(t!=null)e.textContent=t;if(c)e.className=c;return e};
+const PROMPT=`You are a careful plant health assistant. Look only at what is visible in the photo. Reply in Central Kurdish (Sorani, Arabic script) as JSON with keys:
+is_plant (boolean), plant (string), healthy (boolean), problem (string, "" if healthy), confidence ("بەرز","مامناوەند" or "کەم"), signs (string: what you actually see), advice (array of up to 4 short strings), need (string: what extra photo or information would help).
+Do not invent a problem: a healthy-looking plant is healthy. If the photo is unclear, say so and use low confidence. If it is not a plant set is_plant=false. Do not give pesticide doses.`;
+function view(){const k=get('injana-gemini','');$('login').hidden=!!k;$('work').hidden=!k;const s=get('injana-lab',{y:0,n:0}),t=s.y+s.n;$('score').textContent=`ڕاست: ${s.y} لە ${t}`+(t?` (${Math.round(s.y/t*100)}%)`:'')}
+const small=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.85))};im.onerror=rej;im.src=u});
+async function ask(data){
+  let last;
+  for(const m of MODELS){
+    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':get('injana-gemini','')},
+      body:JSON.stringify({contents:[{parts:[{inlineData:{mimeType:'image/jpeg',data}},{text:PROMPT}]}],generationConfig:{responseMimeType:'application/json'}})});
+    if(r.ok){const j=await r.json(),txt=j.candidates[0].content.parts.filter(p=>!p.thought).map(p=>p.text||'').join('');return {m,a:JSON.parse(txt)}}
+    last={code:r.status,msg:(await r.json().catch(()=>({}))).error?.message||''};
+    if(![404,429,500,503].includes(r.status))break;
+  }
+  throw last;
+}
+function show(url,{m,a}){
+  const c=el('div',null,'card'),i=el('img');i.src=url;c.append(i);
+  if(!a.is_plant)c.append(el('p','ئەمە وەک ڕووەک دیار نییە.'));
+  else{
+    c.append(el('h3',a.plant),el('b',a.healthy?'✅ ساغ دیارە':'⚠️ لەوانەیە: '+a.problem),el('p','دڵنیایی: '+a.confidence),el('p',a.signs));
+    const ul=el('ul');[].concat(a.advice||[]).forEach(x=>ul.append(el('li',x)));c.append(ul);if(a.need)c.append(el('p','پێویستە: '+a.need));
+  }
+  c.append(el('small',m));
+  const row=el('div',null,'row');
+  [['✓ ڕاست بوو','y'],['✗ هەڵە بوو','n']].forEach(([t,k])=>{const b=el('button',t,k==='n'?'alt':'');b.onclick=()=>{const s=get('injana-lab',{y:0,n:0});s[k]++;set('injana-lab',s);row.replaceChildren(el('b','تۆمارکرا'));view()};row.append(b)});
+  c.append(row);$('out').replaceChildren(c);
+}
+$('img').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  $('out').replaceChildren(el('div','پشکنین دەکرێت…','card'));
+  try{const url=await small(f);show(url,await ask(url.split(',')[1]))}
+  catch(x){const why=x?.code===429?'سنووری خۆڕایی تەواو بووە. دواتر تاقی بکەرەوە.':[400,401,403].includes(x?.code)?'کلیلەکە یان داواکارییەکە قبووڵ نەکرا.':'سەرکەوتوو نەبوو.';
+    const c=el('div',why,'card'),d=el('div',x?.code?x.code+' '+x.msg:String(x));d.dir='ltr';c.append(d);$('out').replaceChildren(c)}
+};
+$('save').onclick=()=>{const v=$('key').value.trim();if(v){set('injana-gemini',v);$('key').value='';view()}};
+$('forget').onclick=()=>{localStorage.removeItem('injana-gemini');view()};
+$('reset').onclick=()=>{localStorage.removeItem('injana-lab');view()};
+view();
+</script></body></html>
