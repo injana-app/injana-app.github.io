@@ -4,16 +4,18 @@
 <title>ئینجانە — دانانی بابەت</title>
 <style>
 body{margin:0;background:#F6F8EF;color:#0E2A1A;font-family:system-ui,sans-serif;line-height:1.7}main{max-width:520px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-input,textarea,button{font:inherit;width:100%;box-sizing:border-box;border-radius:14px;border:1px solid #BFD3BF;padding:10px 14px;min-height:46px;background:#fff;color:inherit}
+input,textarea,select,button{font:inherit;width:100%;box-sizing:border-box;border-radius:14px;border:1px solid #BFD3BF;padding:10px 14px;min-height:46px;background:#fff;color:inherit}
 textarea{min-height:180px}button{background:#1B5E2F;color:#fff;border:0;font-weight:700}button:disabled{opacity:.5}
 .card{background:#fff;border-radius:18px;padding:14px}.del{background:#fff;color:#9A4320;border:1px solid #9A4320}label{display:flex;flex-direction:column;gap:4px}#msg{font-weight:700}
 </style></head><body><main>
 <h2>✍️ دانانی بابەت</h2>
 <div id="login" class="card"><label>کلیلی GitHub (تەنها یەک جار)<input id="tok" type="password" autocomplete="off" dir="ltr" placeholder="github_pat_..."></label><p>کلیلەکە تەنها لەسەر ئەم مۆبایلە دەمێنێتەوە. بۆ کەسی مەنێرە.</p><button id="save">پاشەکەوتکردن</button></div>
 <form id="f" hidden>
+<label>بەش<select id="cat"><option value="news">هەواڵ و توێژینەوە</option><option value="care">بەخێوکردن</option><option value="health">نەخۆشی و پاراستن</option><option value="design">دیزاینی ماڵ</option><option value="arrange">ڕێکخستنی گوڵ</option></select></label>
 <label>ناونیشان<input id="title" required maxlength="120"></label>
 <label>دەق<textarea id="body" required maxlength="5000"></textarea></label>
 <label>وێنە (ئارەزوومەندانە)<input id="img" type="file" accept="image/*"></label>
+<label>لینکی سەرچاوە (ئارەزوومەندانە)<input id="src" type="url" dir="ltr" placeholder="https://"></label>
 <button id="pub">بڵاوکردنەوە</button></form>
 <div id="msg" role="status"></div><div id="list"></div>
 <button id="out" class="del" hidden>سڕینەوەی کلیل لەم مۆبایلە</button>
@@ -53,7 +55,8 @@ $('f').onsubmit=async e=>{
   try{
     const id=Date.now().toString(36),file=$('img').files[0];let image='';
     if(file){image='img/'+id+'.jpg';await gh(image,{method:'PUT',body:JSON.stringify({message:'Post image',content:await small(file)})})}
-    const post={id,date:new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Baghdad'}),title:$('title').value.trim(),body:$('body').value.trim(),image};
+    const u=$('src').value.trim(),sources=/^https:\/\//.test(u)?[{t:new URL(u).hostname.replace(/^www\./,''),u}]:[];
+    const post={id,cat:$('cat').value,sources,date:new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Baghdad'}),title:$('title').value.trim(),body:$('body').value.trim(),image};
     await write(l=>[post,...l],'New post');
     $('f').reset();say('✅ بڵاوکرایەوە. دوای ١–٢ خولەک لە ماڵپەڕەکە دەردەکەوێت.');
   }catch(e){say(why(e))}
