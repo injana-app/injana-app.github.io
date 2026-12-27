@@ -209,14 +209,18 @@ function aiView(){
   return low+`<div class="card ai" style="display:flex;flex-direction:column;gap:8px"><b>${t('fromai')}</b><h2 style="margin:0">${esc(ai.plant||'')}</h2>${ai.problem?`<div>${t('maybe')} <b>${esc(ai.problem)}</b></div>`:''}${saw}<ul style="margin:0;padding-inline-start:20px">${[].concat(ai.advice||[]).slice(0,4).map(v=>`<li>${esc(v)}</li>`).join('')}</ul><div class="due">${t('warnai')}</div></div>`+checkCard();
 }
 const toResult=()=>{const c=document.querySelector('.card.ai,.card.guide');if(c)c.scrollIntoView({block:'start'})};
+let scanCode='';
+async function timed(url,opt,ms){const c=new AbortController(),id=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{...opt,signal:c.signal}),body=await r.text();return {ok:r.ok,status:r.status,json:async()=>JSON.parse(body)}}finally{clearTimeout(id)}}
 async function diagnose(){
+  scanCode='';
   const mine=shots;busy=true;ai=null;found=null;picked=0;query='';ready=0;scanMsg='';ans={};verdict=null;render();
   let out=null,msg='';
   try{
     // the three newest photos
-    const r=await fetch(window.GEMINI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:S.lang,images:mine.slice(-3).map(x=>x.url.split(',')[1])})});
+    const r=await timed(window.GEMINI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:S.lang,images:mine.slice(-3).map(x=>x.url.split(',')[1])})},window.AI_TIMEOUT||45000);
     if(r.status===429)msg='limit';else if(!r.ok)msg='fail';else out=await r.json();
-  }catch(e){msg='fail'}
+    if(!r.ok)scanCode=String(r.status);
+  }catch(e){msg='fail';scanCode=e&&e.name==='AbortError'?'timeout':'network'}
   if(mine!==shots)return;
   busy=false;
   ai=out;scanMsg=msg;
@@ -302,7 +306,7 @@ function scanView(){
     else if(scanMsg&&!busy)h+=`<button class="btn" data-scan="dis">${t('retry')}</button>`;
   }
   if(busy)h+=`<div class="card" role="status">${t('busy')}</div>`;
-  if(scanMsg)h+=`<div class="card due" role="alert">${t(scanMsg)}</div>`;
+  if(scanMsg)h+=`<div class="card due" role="alert">${t(scanMsg)}${scanCode?` <span class="mut" dir="ltr">(${scanCode})</span>`:''}</div>`;
   if(found)h+=resultCards();
   if(ai)h+=aiView();
   h+=common();
@@ -313,7 +317,7 @@ async function scan(){
   let out=null,msg='';
   try{
     const fd=new FormData();mine.forEach((x,i)=>{fd.append('images',x.blob,`plant${i}.jpg`);fd.append('organs','auto')});
-    const r=await fetch(`https://my-api.plantnet.org/v2/identify/all?api-key=${encodeURIComponent(window.PLANTNET_KEY)}`,{method:'POST',body:fd});
+    const r=await timed(`https://my-api.plantnet.org/v2/identify/all?api-key=${encodeURIComponent(window.PLANTNET_KEY)}`,{method:'POST',body:fd},30000);
     if(r.status===429)msg='limit';
     else if(r.status===404)msg='nores';
     else if(!r.ok)msg='fail';
