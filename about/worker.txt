@@ -2,7 +2,7 @@
 // پێویستە: Secret بە ناوی GEMINI_KEY
 const SITE = 'https://injana-app.github.io';
 const MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite'];
-const LANG = { ckb: 'Central Kurdish (Sorani, Arabic script)', ar: 'Arabic', en: 'English' };
+const LANG = { ckb: 'Central Kurdish (Sorani, Arabic script)', ar: 'Arabic', en: 'English', bad: 'Badini Kurdish (the Northern Kurdish of Duhok, written in Arabic script)', kmr: 'Kurmanji Kurdish (Latin Hawar alphabet)' };
 
 export default {
   async fetch(request, env) {
