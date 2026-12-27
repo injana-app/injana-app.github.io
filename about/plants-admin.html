@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data: 'self'; connect-src https://api.github.com">
+<title>ئینجانە — ڕێبەری گوڵەکان (دەستکاری)</title>
+<style>
+body{margin:0;background:#F6F8EF;color:#0E2A1A;font-family:system-ui,sans-serif;line-height:1.7}main{max-width:520px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+input,textarea,select,button{font:inherit;width:100%;box-sizing:border-box;border-radius:14px;border:1px solid #BFD3BF;padding:10px 14px;min-height:46px;background:#fff;color:inherit}
+textarea{min-height:110px}button{background:#1B5E2F;color:#fff;border:0;font-weight:700}button:disabled{opacity:.5}
+.card{background:#fff;border-radius:18px;padding:14px}.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs div{width:96px}.thumbs img{width:96px;height:96px;object-fit:cover;border-radius:12px}a{color:#1B5E2F;font-weight:700}.del{background:#fff;color:#9A4320;border:1px solid #9A4320}label{display:flex;flex-direction:column;gap:4px}#msg{font-weight:700}
+</style></head><body><main>
+<h2>🌿 دەستکاری ڕێبەری گوڵەکان</h2>
+<a href="admin.html">→ دانانی بابەت</a> <a href="plants.html">بینینی ڕێبەرەکە لە ماڵپەڕ</a>
+<div id="login" class="card"><label>کلیلی GitHub (هەمان کلیلی دانانی بابەت)<input id="tok" type="password" autocomplete="off" dir="ltr" placeholder="github_pat_..."></label><button id="save">پاشەکەوتکردن</button></div>
+<div id="work" hidden><label>گوڵ هەڵبژێرە<select id="plant"></select></label><div id="ed" style="display:flex;flex-direction:column;gap:12px"></div></div>
+<div id="msg" role="status" style="position:sticky;bottom:0;background:#F6F8EF;padding:6px 0"></div>
+</main><script>
+const API='https://api.github.com/repos/injana-app/injana-app.github.io/contents/',KEY='injana-admin';
+const $=id=>document.getElementById(id);let data=null,busy=false;
+const el=(n,cls,text)=>{const e=document.createElement(n);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const tok=()=>{try{return localStorage.getItem(KEY)||''}catch(e){return ''}};
+const say=m=>$('msg').textContent=m;
+async function gh(path,opt={}){
+  const r=await fetch(API+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+tok(),Accept:'application/vnd.github+json'}});
+  if(!r.ok)throw r.status;return r.json();
+}
+const enc=s=>{const b=new TextEncoder().encode(s);let x='';for(const c of b)x+=String.fromCharCode(c);return btoa(x)};
+const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const why=e=>e===401?'کلیلەکە هەڵەیە یان بەسەرچووە.':e===403||e===404?'کلیلەکە مۆڵەتی نووسینی نییە (Contents: Read and write).':e===409?'دووبارە هەوڵ بدەرەوە.':'سەرنەکەوت. ئینتەرنێتەکەت بپشکنە. ('+e+')';
+async function read(){const f=await gh('plants.json');return {sha:f.sha,d:JSON.parse(dec(f.content))}}
+// re-read before every write, so only the chosen plant changes
+async function change(id,fn){
+  const {sha,d}=await read(),p=d.plants.find(x=>x.id===id);p.photos=p.photos||[];p.extra=p.extra||[];fn(p);
+  await gh('plants.json',{method:'PUT',body:JSON.stringify({message:'Edit plant guide',sha,content:enc(JSON.stringify(d,null,1))})});data=d;
+}
+const small=file=>new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.8).split(',')[1])};
+  im.onerror=()=>rej('image');im.src=u});
+async function upload(id,file){const path='images/p'+id+'-'+Date.now().toString(36)+'.jpg';await gh(path,{method:'PUT',body:JSON.stringify({message:'Plant photo',content:await small(file)})});return path}
+async function run(job,done){if(busy)return;busy=true;say('دەنێردرێت…');try{await job();show();say(done)}catch(e){say(why(e))}busy=false}
+function field(label,value,max,area){const l=el('label','',label),i=el(area?'textarea':'input');i.value=value||'';i.maxLength=max;l.append(i);return [l,i]}
+function photoBox(id,pics,find){
+  const w=el('div'),t=el('div','thumbs');
+  pics.forEach(src=>{const d=el('div'),i=el('img');i.src='../'+src;i.alt='';const b=el('button','del','لابردن');b.onclick=()=>{if(confirm('ئەم وێنەیە لاببرێت؟'))run(()=>change(id,p=>{const o=find(p);o.photos=o.photos.filter(x=>x!==src)}),'لابرا.')};d.append(i,b);t.append(d)});
+  const l=el('label','','📷 زیادکردنی وێنە'),f=el('input');f.type='file';f.accept='image/*';
+  f.onchange=()=>{const file=f.files[0];if(file)run(async()=>{const path=await upload(id,file);await change(id,p=>{const o=find(p);o.photos=[...(o.photos||[]),path]})},'✅ وێنەکە دانرا. دوای ١–٢ خولەک دەردەکەوێت.')};
+  l.append(f);w.append(t,l);return w;
+}
+function show(){
+  const id=+$('plant').value,p=data.plants.find(x=>x.id===id),s=p.scan_symptoms,box=$('ed');
+  const main=el('div','card');main.append(el('b','','کێشەی سەرەکی'),photoBox(id,p.photos||[],x=>x));
+  const F=[['کێشە',p.issue_ku,160],['شوێنی نیشانەکە',s.location,300],['نیشانەکان',s.visual,600,1],['پشکنینی نزیک',s.macro_hint,400,1],['فریاگوزاری ٢٤ کاتژمێر',p.emergency_24h,600,1],['چارەسەر',p.treatment_ku,1500,1],['چاودێری دواتر',p.followup_note,400,1]].map(a=>field(...a));
+  const sv=el('button','','پاشەکەوتکردنی دەق');
+  sv.onclick=()=>{const v=F.map(f=>f[1].value.trim());if(v.some(x=>!x))return say('هیچ خانەیەک بەتاڵ مەهێڵە.');
+    run(()=>change(id,q=>{q.issue_ku=v[0];q.scan_symptoms={location:v[1],visual:v[2],macro_hint:v[3]};q.emergency_24h=v[4];q.treatment_ku=v[5];q.followup_note=v[6]}),'✅ پاشەکەوت کرا.')};
+  main.append(...F.map(f=>f[0]),el('div','','تێبینی: گۆڕینی دەقی کوردی، عەرەبی و ئینگلیزییەکە ناگۆڕێت.'),sv);
+  const cards=(p.extra||[]).map(x=>{const c=el('div','card');const d=el('button','del','سڕینەوەی ئەم کێشەیە');
+    d.onclick=()=>{if(confirm('دڵنیایت دەیسڕیتەوە؟'))run(()=>change(id,q=>{q.extra=q.extra.filter(y=>y.id!==x.id)}),'سڕایەوە.')};
+    c.append(el('b','',x.title),el('div','',x.signs),el('div','',x.treatment),photoBox(id,x.photos||[],q=>q.extra.find(y=>y.id===x.id)),d);return c});
+  const add=el('div','card');const N=[['ناوی کێشەکە','',160],['نیشانەکان','',600,1],['فریاگوزاری ٢٤ کاتژمێر (ئارەزوومەندانە)','',600,1],['چارەسەر','',1500,1]].map(a=>field(...a));
+  const ab=el('button','','زیادکردنی کێشە');
+  ab.onclick=()=>{const v=N.map(f=>f[1].value.trim());if(!v[0]||!v[1]||!v[3])return say('ناو، نیشانە و چارەسەر پێویستن.');
+    run(()=>change(id,q=>{q.extra.push({id:Date.now().toString(36),title:v[0],signs:v[1],urgent:v[2],treatment:v[3],photos:[]})}),'✅ کێشەکە زیاد کرا. ئێستا دەتوانیت وێنەی بۆ دابنێیت.')};
+  add.append(el('b','','➕ کێشەیەکی نوێ بۆ ئەم گوڵە'),...N.map(f=>f[0]),ab);
+  box.replaceChildren(main,...cards,add);
+}
+async function start(){
+  const on=!!tok();$('login').hidden=on;$('work').hidden=!on;if(!on)return;
+  try{data=(await read()).d;$('plant').replaceChildren(...data.plants.map(p=>{const o=el('option','',p.id+'. '+p.name_ku+' ('+p.name_en+')');o.value=p.id;return o}));show()}catch(e){say(why(e))}
+}
+$('plant').onchange=()=>{say('');show()};
+$('save').onclick=()=>{const v=$('tok').value.trim();if(!v)return;try{localStorage.setItem(KEY,v)}catch(e){say('ناتوانرێت پاشەکەوت بکرێت.');return}$('tok').value='';say('');start()};
+start();
+</script></body></html>

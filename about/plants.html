@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ڕێبەری گوڵەکان — ئینجانە</title><meta name="description" content="کێشە، نیشانە و چارەسەری گوڵی ناوماڵ بە کوردی."><meta name="theme-color" content="#0E2A1A"><link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;700;800&display=swap"><style>
+:root{--ink:#0E2A1A;--g:#1B5E2F;--lime:#B7E45A;--cream:#F6F8EF;--mut:#4F6256}
+*{box-sizing:border-box;margin:0}body{background:var(--cream);color:var(--ink);font-family:'Noto Sans Arabic',system-ui,sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}.wrap{max-width:900px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.app{display:block;background:var(--g);color:#fff;border-radius:18px;padding:16px;text-align:center}.app b{display:block;font-size:22px}.app span{color:var(--lime);font-weight:800}
+h1{font-size:28px;color:var(--g)}h2{font-size:20px}.mut{color:var(--mut);font-size:14px}
+input{font:inherit;width:100%;min-height:48px;border-radius:14px;border:1px solid #BFD3BF;padding:8px 14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{background:#fff;border-radius:20px;overflow:hidden;display:block}.in{padding:12px 16px 16px}
+.pic{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#DDF0CF,#A9D58A);display:grid;place-items:center;font-size:48px;overflow:hidden}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.box{background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px}.box .pic{border-radius:14px}
+.urgent{background:#FFF0E0;color:#6B2A0C;border:2px solid #C2571F;border-radius:14px;padding:12px}.toxic{color:#9A4320;font-weight:700}
+.back{color:var(--g);font-weight:700;text-decoration:underline}
+.mini{display:block;background:var(--ink);color:#fff;border-radius:18px;padding:16px;text-align:center}.mini b{display:block;font-size:22px}.mini span{color:var(--lime);font-weight:800}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:8px 16px 40px}
+</style></head><body>
+<div class="wrap">
+<a class="app" href="../"><b>گوڵەکەت بپشکنە 📷</b>ئەپی خۆڕایی ئینجانە <span>— بیکەرەوە ←</span></a>
+<a class="back" href="./">→ ماڵپەڕی ئینجانە</a>
+<main id="main" style="display:flex;flex-direction:column;gap:14px">…</main>
+<a class="mini" href="https://www.instagram.com/enjanagull" target="_blank" rel="noopener"><b>🌷 ئینجانە گوڵ</b>ماڵێک بۆ ناوازەترین گوڵ و ئینجانە و جوانکاری<br><span>سەردانی ئینستاگراممان بکە @enjanagull ←</span></a>
+</div>
+<footer>زانیارییەکان گشتین و جێگەی ڕاوێژی پسپۆڕ ناگرنەوە.</footer>
+<script>
+const TOXIC=[1,2,3,4,5,6,7,8,9,10,11,12,14,16];
+const el=(n,cls,text)=>{const e=document.createElement(n);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const ok=s=>/^images[/][\w.-]+$/.test(s);
+const norm=v=>String(v).toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[‌\s]+/g,' ').trim();
+let P=null,q='';
+function pic(src,alt){const d=el('div','pic','🌿');if(src&&ok(src)){const i=el('img');i.alt=alt;i.loading='lazy';i.onerror=()=>i.remove();i.src='../'+src;d.append(i)}return d}
+const photos=p=>p.photos&&p.photos.length?p.photos:[p.image_url];
+function part(box,h,v){if(!v)return;const d=el('div');d.append(el('b','',h),el('div','',v));box.append(d)}
+function issue(name,o,pics){
+  const b=el('section','box');b.append(el('h2','',name));
+  pics.forEach(s=>b.append(pic(s,name)));
+  part(b,'شوێنی نیشانەکە',o.location);part(b,'نیشانەکان',o.visual);part(b,'پشکنینی نزیک',o.closeup);
+  if(o.urgent){const u=el('div','urgent');u.append(el('b','','🚨 لە ٢٤ کاتژمێری یەکەمدا'),el('div','',o.urgent));b.append(u)}
+  part(b,'چارەسەر',o.treatment);part(b,'چاودێری دواتر',o.follow);return b;
+}
+function list(g){
+  const hits=P.plants.filter(p=>norm([p.name_ku,p.name_en,p.name_scientific,p.issue_ku,...(p.extra||[]).map(x=>x.title)].join(' | ')).includes(norm(q)));
+  g.replaceChildren(...hits.map(p=>{const a=el('a','card'),i=el('div','in');a.href='#p-'+p.id;i.append(el('h2','',p.name_ku),el('div','mut',p.name_en),el('div','',p.issue_ku));a.append(pic(photos(p)[0],p.name_ku),i);return a}));
+  if(!hits.length)g.append(el('p','mut','هیچ گوڵێک نەدۆزرایەوە.'));
+}
+function draw(){
+  const m=document.getElementById('main');if(!P)return;
+  const p=P.plants.find(x=>'#p-'+x.id===location.hash);
+  if(p){
+    const s=p.scan_symptoms,head=el('div');head.append(el('h1','',p.name_ku),el('div','mut',p.name_en+' · '+p.name_scientific));
+    if(TOXIC.includes(p.id))head.append(el('div','toxic','⚠ ژەهراوییە ئەگەر بخورێت: لە دەستی منداڵ و ئاژەڵی ماڵەوە دووری بخەرەوە.'));
+    const back=el('a','back','→ هەموو گوڵەکان');back.href='#';
+    m.replaceChildren(back,head,
+      issue(p.issue_ku,{location:s.location,visual:s.visual,closeup:s.macro_hint,urgent:p.emergency_24h,treatment:p.treatment_ku,follow:p.followup_note},photos(p)),
+      ...(p.extra||[]).map(x=>issue(x.title,{visual:x.signs,urgent:x.urgent,treatment:x.treatment},x.photos||[])));
+    document.title=p.name_ku+' — ئینجانە';scrollTo(0,0);return;
+  }
+  const i=el('input'),g=el('div','grid');i.type='search';i.placeholder='گەڕان بە ناوی گوڵ یان کێشە';i.value=q;i.oninput=()=>{q=i.value;list(g)};
+  list(g);m.replaceChildren(el('h1','','📖 ڕێبەری گوڵەکان'),i,g);document.title='ڕێبەری گوڵەکان — ئینجانە';
+}
+addEventListener('hashchange',draw);
+fetch('../plants.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{P=d;draw()}).catch(()=>{document.getElementById('main').textContent='داتاکە نەهێنرا. ئینتەرنێتەکەت بپشکنە.'});
+</script>
+<script src="../config.js"></script><script>if(/^[a-z0-9-]+$/i.test(window.GOATCOUNTER||"")){const s=document.createElement("script");s.async=true;s.dataset.goatcounter=`https://${window.GOATCOUNTER}.goatcounter.com/count`;s.src="https://gc.zgo.at/count.js";document.head.appendChild(s)}</script>
+</body></html>
