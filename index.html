@@ -345,7 +345,7 @@ function render(){
     if(!adding&&S.plants.length)b+=`<h2>${t('today')}</h2>`+(due.length?due.map(p=>card(p)).join(''):`<div class="card mut">${t('none')}</div>`);
     b+=`<h2>${t('garden')}</h2>`+(adding?form():`<button class="btn" data-add>${t('add')}</button>`)+(S.plants.length?S.plants.map(p=>card(p,true)).join(''):`<div class="card mut">${t('empty')}</div>`)+`<div class="mut">${t('local')}</div>`;
   }else if(view==='weather'){
-    b+=`<label>${t('city')}<select id="city">${t('cities').map((c,i)=>`<option value="${i}">${c}</option>`).join('')}</select></label>`+alerts()+`<a class="mut" href="https://open-meteo.com/" dir="ltr">Weather data by Open-Meteo.com</a>`;
+    b+=`<label>${t('city')}<select id="city">${t('cities').map((c,i)=>`<option value="${i}">${c}</option>`).join('')}</select></label>`+alerts()+`<div class="mut" dir="ltr">Weather data from <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Daily values calculated by Injana.</div>`;
   }
   if(!adding)b+=`<a href="https://ig.me/m/enjanagull" target="_blank" rel="noopener" data-fb style="display:block;text-align:center;margin:24px 0 8px;padding:12px;border:1px solid currentColor;border-radius:12px;color:inherit;text-decoration:none">${t('fb')}</a>`;
   if(!adding)b+=`<details ontoggle="if(this.open)this.querySelector('svg').scrollIntoView({block:'center'})" style="margin:8px 0;text-align:center"><summary style="padding:12px;border:1px solid currentColor;border-radius:12px;cursor:pointer;list-style:none">${t('share')}</summary>${QR}<div class="mut">${t('scanme')}</div><button class="btn" data-share>${t('send')}</button></details>`;
@@ -358,16 +358,41 @@ function render(){
   const c=document.getElementById('city');if(c)c.value=S.city;
   document.getElementById('nav').innerHTML=['scan','garden','weather'].map(v=>{const n=v==='garden'?S.plants.filter(needs).length:0;return `<button data-view="${v}" ${v===view?'aria-current="page"':''}>${t(v)}${n?` <span class="badge">${num(n)}</span>`:''}</button>`}).join('');
 }
+// MET Norway forecast (hourly, later 6-hourly) reduced to three local days in the shape the alerts use; wind m/s -> km/h
+function daily(series,now=Date.now()){
+  const day=ms=>new Date(ms+3*36e5).toISOString().slice(0,10); // Iraq is UTC+3 all year
+  const out={time:[],temperature_2m_min:[],temperature_2m_max:[],wind_speed_10m_max:[]};
+  for(let i=0;i<3;i++){
+    const d=day(now+i*864e5),temps=[],wind=[];
+    for(const x of series){
+      if(day(Date.parse(x.time))!==d)continue;
+      const v=x.data.instant.details,n=x.data.next_6_hours&&x.data.next_6_hours.details||{};
+      temps.push(v.air_temperature,n.air_temperature_min,n.air_temperature_max);wind.push(v.wind_speed*3.6);
+    }
+    const ok=temps.filter(Number.isFinite);
+    if(!ok.length)break;
+    out.time.push(d);out.temperature_2m_min.push(Math.min(...ok));out.temperature_2m_max.push(Math.max(...ok));out.wind_speed_10m_max.push(Math.max(0,...wind.filter(Number.isFinite)));
+  }
+  return out;
+}
+// MET asks clients to keep every answer until its Expires time
+const wxCache=city=>{try{return JSON.parse(localStorage.getItem('injana-wx-'+city))}catch(e){return null}};
 async function load(){
-  wx=null;wxErr=false;render();
-  const city=S.city,[la,lo]=GEO[city];
+  wx=null;wxErr=false;
+  const city=S.city,[la,lo]=GEO[city],old=wxCache(city);
+  if(old&&Date.now()<old.until){wx=daily(old.series);if(wx.time.length){if(!adding)render();return}wx=null}
+  render();
   try{
-    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=temperature_2m_min,temperature_2m_max,wind_speed_10m_max&forecast_days=3&timezone=Asia%2FBaghdad`);
+    const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${la}&lon=${lo}`);
     if(!r.ok)throw 0;
-    const d=(await r.json()).daily;
+    const series=(await r.json()).properties.timeseries.slice(0,60);
+    try{localStorage.setItem('injana-wx-'+city,JSON.stringify({until:Date.parse(r.headers.get('Expires'))||Date.now()+18e5,series}))}catch(e){}
     if(city!==S.city)return;
-    wx=d;
-  }catch(e){wxErr=true}
+    wx=daily(series);if(!wx.time.length)throw 0;
+  }catch(e){
+    if(city!==S.city)return;
+    wx=old?daily(old.series):null;wxErr=!(wx&&wx.time.length);
+  }
   if(!adding)render();
 }
 const shrink=(file,max=320)=>new Promise(res=>{
