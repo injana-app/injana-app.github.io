@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ckb" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data: 'self'; connect-src https://api.github.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data: 'self'; connect-src https://api.github.com https://injana-ai.umerhama2018.workers.dev">
 <title>ئینجانە — ڕێبەری گوڵەکان (دەستکاری)</title>
 <style>
 body{margin:0;background:#F6F8EF;color:#0E2A1A;font-family:system-ui,sans-serif;line-height:1.7}main{max-width:520px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:12px}
@@ -45,6 +45,34 @@ function photoBox(id,pics,find){
   f.onchange=()=>{const file=f.files[0];if(file)run(async()=>{const path=await upload(id,file);await change(id,p=>{const o=find(p);o.photos=[...(o.photos||[]),path]})},'✅ وێنەکە دانرا. دوای ١–٢ خولەک دەردەکەوێت.')};
   l.append(f);w.append(t,l);return w;
 }
+// machine translation through our Worker; Sorani is saved first, so a failure loses nothing
+const AI='https://injana-ai.umerhama2018.workers.dev';
+const rowOf=p=>[p.name_ku,p.issue_ku,p.scan_symptoms.location,p.scan_symptoms.visual,p.scan_symptoms.macro_hint,p.emergency_24h,p.treatment_ku,p.followup_note];
+const extraRow=x=>[x.title,x.signs,x.urgent||'',x.treatment];
+async function translate(texts){
+  const r=await fetch(AI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({translate:texts})});
+  if(!r.ok)throw r.status;return (await r.json()).tr;
+}
+async function translatePlant(id){
+  const p=data.plants.find(x=>x.id===id),jobs=[];
+  if(!p.tr)jobs.push({row:rowOf(p),find:q=>q});
+  for(const x of p.extra||[])if(!x.tr)jobs.push({row:extraRow(x),find:q=>q.extra.find(y=>y.id===x.id)});
+  for(const j of jobs){
+    const tr=await translate(j.row);
+    // the Latin-script name of the plant is better than a machine translation of it
+    if(j.row.length===8){if(p.name_en)tr.en[0]=tr.kmr[0]=p.name_en;tr.bad[0]=tr.bad[0]||p.name_ku}
+    await save(d=>{const o=j.find(d.plants.find(y=>y.id===id));if(o)o.tr=tr},'Translate plant text');
+  }
+}
+async function translateNow(id,done){
+  try{await translatePlant(id);show();say(done)}
+  catch(e){show();say('✅ بە سۆرانی پاشەکەوت کرا، بەڵام وەرگێڕان سەرنەکەوت ('+(e===400?'کۆدی Worker نوێ بکەرەوە':e===429?'سنووری ئەمڕۆ':e)+'). دواتر دوگمەی 🌐 دابگرە.')}
+}
+// save Sorani, then translate what has no translation yet
+function saveAndTranslate(job,done){
+  if(busy)return;busy=true;say('دەنێردرێت…');
+  job().then(async id=>{say('🌐 وەردەگێڕدرێت… تا ١ خولەک چاوەڕێ بکە.');await translateNow(id,done)}).catch(e=>say(why(e))).finally(()=>{busy=false});
+}
 function options(sel){
   const add=el('option','','➕ زیادکردنی گوڵی نوێ');add.value='new';
   $('plant').replaceChildren(...data.plants.map(p=>{const o=el('option','',p.id+'. '+p.name_ku+(p.name_en?' ('+p.name_en+')':''));o.value=p.id;return o}),add);
@@ -60,8 +88,8 @@ function newPlant(){
   tl.append(tox,'ژەهراوییە ئەگەر بخورێت (ئەگەر دڵنیا نیت، دیاریکراو بمێنێتەوە)');
   const b=el('button','','زیادکردنی گوڵ');
   b.onclick=()=>{const v=F.map(f=>f[1].value.trim());if([0,3,4,7,8].some(i=>!v[i]))return say('خانە ئەستێرەدارەکان پڕ بکەرەوە.');
-    run(async()=>{const id=await save(d=>{const n=Math.max(0,...d.plants.map(p=>p.id))+1;
-      d.plants.push({id:n,name_ku:v[0],name_en:v[1],name_scientific:v[2],issue_ku:v[3],scan_symptoms:{location:v[5],visual:v[4],macro_hint:v[6]},emergency_24h:v[7],treatment_ku:v[8],followup_days:14,followup_note:v[9]||'دوای دوو هەفتە دووبارە سەیری بکە.',toxic:tox.checked,photos:[],extra:[]});return n},'Add plant');options(id)},'✅ گوڵەکە زیاد کرا. ئێستا وێنەی بۆ دابنێ.')};
+    saveAndTranslate(async()=>{const id=await save(d=>{const n=Math.max(0,...d.plants.map(p=>p.id))+1;
+      d.plants.push({id:n,name_ku:v[0],name_en:v[1],name_scientific:v[2],issue_ku:v[3],scan_symptoms:{location:v[5],visual:v[4],macro_hint:v[6]},emergency_24h:v[7],treatment_ku:v[8],followup_days:14,followup_note:v[9]||'دوای دوو هەفتە دووبارە سەیری بکە.',toxic:tox.checked,photos:[],extra:[]});return n},'Add plant');options(id);return id},'✅ گوڵەکە بە هەموو زمانەکان زیاد کرا. ئێستا وێنەی بۆ دابنێ.')};
   const c=el('div','card');c.append(el('b','','➕ گوڵی نوێ'),...F.map(f=>f[0]),tl,b);$('ed').replaceChildren(c);
 }
 function show(){
@@ -71,18 +99,19 @@ function show(){
   const F=[['کێشە',p.issue_ku,160],['شوێنی نیشانەکە',s.location,300],['نیشانەکان',s.visual,600,1],['پشکنینی نزیک',s.macro_hint,400,1],['فریاگوزاری ٢٤ کاتژمێر',p.emergency_24h,600,1],['چارەسەر',p.treatment_ku,1500,1],['چاودێری دواتر',p.followup_note,400,1]].map(a=>field(...a));
   const sv=el('button','','پاشەکەوتکردنی دەق');
   sv.onclick=()=>{const v=F.map(f=>f[1].value.trim());if([0,2,4,5].some(i=>!v[i])||(id<=17&&v.some(x=>!x)))return say('هیچ خانەیەک بەتاڵ مەهێڵە.');if(!v[6])return say('چاودێری دواتر پڕ بکەرەوە.');
-    run(()=>change(id,q=>{q.issue_ku=v[0];q.scan_symptoms={location:v[1],visual:v[2],macro_hint:v[3]};q.emergency_24h=v[4];q.treatment_ku=v[5];q.followup_note=v[6]}),'✅ پاشەکەوت کرا.')};
-  main.append(...F.map(f=>f[0]),el('div','','تێبینی: گۆڕینی دەقی کوردی، عەرەبی و ئینگلیزییەکە ناگۆڕێت.'),sv);
+    saveAndTranslate(()=>change(id,q=>{delete q.tr;q.issue_ku=v[0];q.scan_symptoms={location:v[1],visual:v[2],macro_hint:v[3]};q.emergency_24h=v[4];q.treatment_ku=v[5];q.followup_note=v[6]}).then(()=>id),'✅ پاشەکەوت کرا و وەرگێڕدرا.')};
+  main.append(...F.map(f=>f[0]),el('div','','تێبینی: کاتێک دەقەکە پاشەکەوت دەکەیت، خۆکار بۆ زمانەکانی تر وەردەگێڕدرێت.'),sv);
   const cards=(p.extra||[]).map(x=>{const c=el('div','card');const d=el('button','del','سڕینەوەی ئەم کێشەیە');
     d.onclick=()=>{if(confirm('دڵنیایت دەیسڕیتەوە؟'))run(()=>change(id,q=>{q.extra=q.extra.filter(y=>y.id!==x.id)}),'سڕایەوە.')};
     c.append(el('b','',x.title),el('div','',x.signs),el('div','',x.treatment),photoBox(id,x.photos||[],q=>q.extra.find(y=>y.id===x.id)),d);return c});
   const add=el('div','card');const N=[['ناوی کێشەکە','',160],['نیشانەکان','',600,1],['فریاگوزاری ٢٤ کاتژمێر (ئارەزوومەندانە)','',600,1],['چارەسەر','',1500,1]].map(a=>field(...a));
   const ab=el('button','','زیادکردنی کێشە');
   ab.onclick=()=>{const v=N.map(f=>f[1].value.trim());if(!v[0]||!v[1]||!v[3])return say('ناو، نیشانە و چارەسەر پێویستن.');
-    run(()=>change(id,q=>{q.extra.push({id:Date.now().toString(36),title:v[0],signs:v[1],urgent:v[2],treatment:v[3],photos:[]})}),'✅ کێشەکە زیاد کرا. ئێستا دەتوانیت وێنەی بۆ دابنێیت.')};
+    saveAndTranslate(()=>change(id,q=>{q.extra.push({id:Date.now().toString(36),title:v[0],signs:v[1],urgent:v[2],treatment:v[3],photos:[]})}).then(()=>id),'✅ کێشەکە بە هەموو زمانەکان زیاد کرا. ئێستا دەتوانیت وێنەی بۆ دابنێیت.')};
   add.append(el('b','','➕ کێشەیەکی نوێ بۆ ئەم گوڵە'),...N.map(f=>f[0]),ab);
   const extras=[];
   if(id>17){const d=el('button','del','سڕینەوەی ئەم گوڵە');d.onclick=()=>{if(confirm('دڵنیایت ئەم گوڵە بسڕیتەوە؟'))run(async()=>{await save(x=>{x.plants=x.plants.filter(y=>y.id!==id)},'Remove plant');options()},'سڕایەوە.')};extras.push(d)}
+  if((id>17&&!p.tr)||(p.extra||[]).some(x=>!x.tr)){const b=el('button','','🌐 وەرگێڕان بۆ زمانەکانی تر');b.onclick=()=>saveAndTranslate(async()=>id,'✅ وەرگێڕدرا.');extras.unshift(b)}
   box.replaceChildren(main,...cards,add,...extras);
 }
 async function start(){
