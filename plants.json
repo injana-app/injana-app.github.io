@@ -1201,7 +1201,9 @@
    "followup_days": 14,
    "followup_note": "دوای ١٤ ڕۆژ سەیری گەڵای نوێ بکە.",
    "toxic": true,
-   "photos": [],
+   "photos": [
+    "images/p25-my7bcrwm.jpg"
+   ],
    "extra": [],
    "tr": {
     "en": [
