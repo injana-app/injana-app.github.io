@@ -49,6 +49,17 @@ function photoBox(id,pics,find){
 const AI='https://injana-ai.umerhama2018.workers.dev';
 const rowOf=p=>[p.name_ku,p.issue_ku,p.scan_symptoms.location,p.scan_symptoms.visual,p.scan_symptoms.macro_hint,p.emergency_24h,p.treatment_ku,p.followup_note];
 const extraRow=x=>[x.title,x.signs,x.urgent||'',x.treatment];
+const careLeft=p=>!!(p.care&&p.care.ckb&&p.care.ckb.some(x=>x)&&!p.care.en);
+// short care notes: where the plant lives, light, water, other needs
+function careFields(c){
+  const l=el('label','','ژوورەوەیە یان دەرەوە؟'),s=el('select');
+  for(const [v,t] of [['in','ژوورەوە'],['out','دەرەوە'],['both','هەردووکیان']]){const o=el('option','',t);o.value=v;s.append(o)}
+  s.value=(c&&c.place)||'in';l.append(s);
+  const lv=['☀️ پێویستی بە ڕووناکی','💧 پێویستی بە ئاو','💦 پێویستی بە شێ'].map((name,k)=>{const w=el('label','',name),q=el('select');
+    ['کەم','ناوەند','زۆر'].forEach((t,i)=>{const o=el('option','',t);o.value=i+1;q.append(o)});q.value=(c&&c.lv&&c.lv[k])||2;w.append(q);return [w,q]});
+  const r=(c&&c.ckb)||[],F=[field('☀️ ڕووناکی',r[0],200),field('💧 ئاودان',r[1],200),field('🪴 پێویستی (خاک، گەرمی، پەین)',r[2],300)];
+  return {nodes:[l,...lv.map(f=>f[0]),...F.map(f=>f[0])],value:()=>({place:s.value,lv:lv.map(f=>+f[1].value),ckb:F.map(f=>f[1].value.trim())})};
+}
 async function translate(texts){
   const r=await fetch(AI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({translate:texts})});
   if(!r.ok)throw r.status;return (await r.json()).tr;
@@ -57,12 +68,14 @@ async function translatePlant(id){
   const p=data.plants.find(x=>x.id===id),jobs=[];
   if(!p.tr)jobs.push({row:rowOf(p),find:q=>q});
   for(const x of p.extra||[])if(!x.tr)jobs.push({row:extraRow(x),find:q=>q.extra.find(y=>y.id===x.id)});
+  const careJob=careLeft(p);
   for(const j of jobs){
     const tr=await translate(j.row);
     // the Latin-script name of the plant is better than a machine translation of it
     if(j.row.length===8){if(p.name_en)tr.en[0]=tr.kmr[0]=p.name_en;tr.bad[0]=tr.bad[0]||p.name_ku}
     await save(d=>{const o=j.find(d.plants.find(y=>y.id===id));if(o)o.tr=tr},'Translate plant text');
   }
+  if(careJob){const tr=await translate(p.care.ckb);await save(d=>{const q=d.plants.find(y=>y.id===id);Object.assign(q.care,tr)},'Translate care notes')}
 }
 async function translateNow(id,done){
   try{await translatePlant(id);show();say(done)}
@@ -86,11 +99,12 @@ function newPlant(){
   const F=[['ناوی کوردی *','',60],['ناوی ئینگلیزی *','',60],['ناوی زانستی (بۆ ناسینەوە، وەک Ficus benjamina)','',80],['کێشەی باو *','',160],['نیشانەکان *','',600,1],['شوێنی نیشانەکە','',300],['پشکنینی نزیک','',400,1],['فریاگوزاری ٢٤ کاتژمێر *','',600,1],['چارەسەر *','',1500,1],['چاودێری دواتر','',400,1]].map(a=>field(...a));
   const tl=el('label'),tox=el('input');tox.type='checkbox';tox.checked=true;tox.style.cssText='width:22px;height:22px;display:inline-block;margin-inline-end:8px';
   tl.append(tox,'ژەهراوییە ئەگەر بخورێت (ئەگەر دڵنیا نیت، دیاریکراو بمێنێتەوە)');
+  const cf=careFields();
   const b=el('button','','زیادکردنی گوڵ');
   b.onclick=()=>{const v=F.map(f=>f[1].value.trim());if([0,1,3,4,7,8].some(i=>!v[i]))return say('خانە ئەستێرەدارەکان پڕ بکەرەوە.');
     saveAndTranslate(async()=>{const id=await save(d=>{const n=Math.max(0,...d.plants.map(p=>p.id))+1;
-      d.plants.push({id:n,name_ku:v[0],name_en:v[1],name_scientific:v[2],issue_ku:v[3],scan_symptoms:{location:v[5],visual:v[4],macro_hint:v[6]},emergency_24h:v[7],treatment_ku:v[8],followup_days:14,followup_note:v[9]||'دوای دوو هەفتە دووبارە سەیری بکە.',toxic:tox.checked,photos:[],extra:[]});return n},'Add plant');options(id);return id},'✅ گوڵەکە بە هەموو زمانەکان زیاد کرا. ئێستا وێنەی بۆ دابنێ.')};
-  const c=el('div','card');c.append(el('b','','➕ گوڵی نوێ'),...F.map(f=>f[0]),tl,b);$('ed').replaceChildren(c);
+      d.plants.push({id:n,name_ku:v[0],name_en:v[1],name_scientific:v[2],issue_ku:v[3],scan_symptoms:{location:v[5],visual:v[4],macro_hint:v[6]},emergency_24h:v[7],treatment_ku:v[8],followup_days:14,followup_note:v[9]||'دوای دوو هەفتە دووبارە سەیری بکە.',toxic:tox.checked,photos:[],extra:[],care:cf.value()});return n},'Add plant');options(id);return id},'✅ گوڵەکە بە هەموو زمانەکان زیاد کرا. ئێستا وێنەی بۆ دابنێ.')};
+  const c=el('div','card');c.append(el('b','','➕ گوڵی نوێ'),...F.map(f=>f[0]),el('b','','🌱 بەخێوکردن'),...cf.nodes,tl,b);$('ed').replaceChildren(c);
 }
 function show(){
   if($('plant').value==='new')return newPlant();
@@ -109,10 +123,14 @@ function show(){
   ab.onclick=()=>{const v=N.map(f=>f[1].value.trim());if(!v[0]||!v[1]||!v[3])return say('ناو، نیشانە و چارەسەر پێویستن.');
     saveAndTranslate(()=>change(id,q=>{q.extra.push({id:Date.now().toString(36),title:v[0],signs:v[1],urgent:v[2],treatment:v[3],photos:[]})}).then(()=>id),'✅ کێشەکە بە هەموو زمانەکان زیاد کرا. ئێستا دەتوانیت وێنەی بۆ دابنێیت.')};
   add.append(el('b','','➕ کێشەیەکی نوێ بۆ ئەم گوڵە'),...N.map(f=>f[0]),ab);
+  const cc=el('div','card'),cf=careFields(p.care),cb=el('button','','پاشەکەوتکردنی بەخێوکردن');
+  cb.onclick=()=>{const v=cf.value();if(v.ckb.some(x=>!x))return say('هەر سێ خانەکە پڕ بکەرەوە.');
+    saveAndTranslate(()=>change(id,q=>{q.care=v}).then(()=>id),'✅ پاشەکەوت کرا و وەرگێڕدرا.')};
+  cc.append(el('b','','🌱 بەخێوکردن'),...cf.nodes,cb);
   const extras=[];
   if(id>17){const d=el('button','del','سڕینەوەی ئەم گوڵە');d.onclick=()=>{if(confirm('دڵنیایت ئەم گوڵە بسڕیتەوە؟'))run(async()=>{await save(x=>{x.plants=x.plants.filter(y=>y.id!==id)},'Remove plant');options()},'سڕایەوە.')};extras.push(d)}
-  if((id>17&&!p.tr)||(p.extra||[]).some(x=>!x.tr)){const b=el('button','','🌐 وەرگێڕان بۆ زمانەکانی تر');b.onclick=()=>saveAndTranslate(async()=>id,'✅ وەرگێڕدرا.');extras.unshift(b)}
-  box.replaceChildren(main,...cards,add,...extras);
+  if((id>17&&!p.tr)||careLeft(p)||(p.extra||[]).some(x=>!x.tr)){const b=el('button','','🌐 وەرگێڕان بۆ زمانەکانی تر');b.onclick=()=>saveAndTranslate(async()=>id,'✅ وەرگێڕدرا.');extras.unshift(b)}
+  box.replaceChildren(main,...cards,cc,add,...extras);
 }
 async function start(){
   const on=!!tok();$('login').hidden=on;$('work').hidden=!on;if(!on)return;

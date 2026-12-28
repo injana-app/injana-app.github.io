@@ -56,7 +56,40 @@
    "photos": [
     "images/p1-my5lzsyy.jpg"
    ],
-   "extra": []
+   "extra": [],
+   "care": {
+    "place": "in",
+    "ckb": [
+     "کەم تا ناوەندی، بەبێ خۆری ڕاستەوخۆ",
+     "هەر ٢-٣ هەفتە جارێک، دوای وشکبوونی تەواوی خاک",
+     "خاکی ئاوڕۆ و گەرمای ١٨-٢٨ پلە"
+    ],
+    "en": [
+     "Low to medium, no direct sun",
+     "Every 2-3 weeks, once the soil is fully dry",
+     "Free-draining soil, 18-28°C"
+    ],
+    "ar": [
+     "قليلة إلى متوسطة دون شمس مباشرة",
+     "كل ٢-٣ أسابيع بعد جفاف التربة تماماً",
+     "تربة جيدة التصريف وحرارة ١٨-٢٨ درجة"
+    ],
+    "bad": [
+     "کێم تا ناڤنجی، بێی ڕۆژا ڕاستەوخۆ",
+     "هەر ٢-٣ حەفتیان جارەکێ، پشتی ئاخ ب تەمامی هشک بوو",
+     "ئاخا ئاڤڕێژ و گەرماتیا ١٨-٢٨ پلە"
+    ],
+    "kmr": [
+     "Kêm heta navîn, bêyî tava rasterast",
+     "Her 2-3 hefte carekê, piştî ku ax bi temamî zuwa bû",
+     "Axa avrêj û germahiya 18-28°C"
+    ],
+    "lv": [
+     1,
+     1,
+     1
+    ]
+   }
   },
   {
    "id": 2,
@@ -99,7 +132,40 @@
    "photos": [
     "images/p2-my5m14c3.jpg"
    ],
-   "extra": []
+   "extra": [],
+   "care": {
+    "place": "in",
+    "ckb": [
+     "هەر ڕووناکییەک، ڕووناکی باشتر",
+     "هەر ٢-٤ هەفتە جارێک، زستان کەمتر",
+     "خاکی لماوی و ئینجانەی کوندار"
+    ],
+    "en": [
+     "Any light, bright is best",
+     "Every 2-4 weeks, less in winter",
+     "Sandy soil and a pot with holes"
+    ],
+    "ar": [
+     "تتحمل أي إضاءة والساطعة أفضل",
+     "كل ٢-٤ أسابيع، وأقل شتاءً",
+     "تربة رملية وأصيص مثقوب"
+    ],
+    "bad": [
+     "هەر ڕۆناهیەک، ڕۆناهیا باش چێترە",
+     "هەر ٢-٤ حەفتیان جارەکێ، زڤستانێ کێمتر",
+     "ئاخا ب خیز و ئینجانەیا کونکری"
+    ],
+    "kmr": [
+     "Her ronahî, ronahiya geş baştir e",
+     "Her 2-4 hefte carekê, zivistanê kêmtir",
+     "Axa bi qûm û saksiya qulkirî"
+    ],
+    "lv": [
+     1,
+     1,
+     1
+    ]
+   }
   },
   {
    "id": 3,
@@ -142,7 +208,40 @@
    "photos": [
     "images/p3-my5m1gkn.jpg"
    ],
-   "extra": []
+   "extra": [],
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی ناڕاستەوخۆ، سێبەریش قبوڵ دەکات",
+     "کاتێک سەرەوەی خاک وشک بوو",
+     "خاکی ئاسایی ئینجانە، هەڵواسین یان داری پاڵپشت"
+    ],
+    "en": [
+     "Indirect light, tolerates shade",
+     "When the top of the soil is dry",
+     "Normal potting soil; let it hang or give a support"
+    ],
+    "ar": [
+     "إضاءة غير مباشرة وتتحمل الظل",
+     "عندما يجف سطح التربة",
+     "تربة زراعة عادية، تعليق أو دعامة"
+    ],
+    "bad": [
+     "ڕۆناهیا نەڕاستەوخۆ، سیبەرێ ژی قەبوول دکەت",
+     "دەمێ سەرێ ئاخێ هشک بوو",
+     "ئاخا ئاسایی یا ئینجانێ، داهێلان یان دارەکێ پشتگیر"
+    ],
+    "kmr": [
+     "Ronahiya nerasterast, siyê jî hildigire",
+     "Gava ser axê zuwa bû",
+     "Axa saksiyê ya asayî; daliqandin an piştgir"
+    ],
+    "lv": [
+     2,
+     2,
+     2
+    ]
+   }
   },
   {
    "id": 4,
@@ -185,7 +284,40 @@
    "photos": [
     "images/p4-my5m42ft.jpg"
    ],
-   "extra": []
+   "extra": [],
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی زۆری ناڕاستەوخۆ",
+     "کاتێک ٢-٣ سم سەرەوەی خاک وشک بوو",
+     "سڕینی تۆزی گەڵا و پەین لە بەهار و هاویندا"
+    ],
+    "en": [
+     "Bright indirect light",
+     "When the top 2-3 cm is dry",
+     "Wipe dust off leaves; feed in spring and summer"
+    ],
+    "ar": [
+     "إضاءة ساطعة غير مباشرة",
+     "عندما تجف ٢-٣ سم من السطح",
+     "مسح غبار الأوراق والتسميد ربيعاً وصيفاً"
+    ],
+    "bad": [
+     "ڕۆناهیا باش یا نەڕاستەوخۆ",
+     "دەمێ ٢-٣ سم یێن سەرێ ئاخێ هشک بوون",
+     "پاقژکرنا تۆزا بەلگان و زبل د بهار و هاڤینێ دا"
+    ],
+    "kmr": [
+     "Ronahiya geş a nerasterast",
+     "Gava 2-3 cm ji ser axê zuwa bû",
+     "Toza pelan paqij bike; di bihar û havînê de gubre"
+    ],
+    "lv": [
+     3,
+     2,
+     2
+    ]
+   }
   },
   {
    "id": 5,
@@ -228,7 +360,40 @@
    "photos": [
     "images/p5-my5m2pbw.jpg"
    ],
-   "extra": []
+   "extra": [],
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی ناڕاستەوخۆ",
+     "کاتێک سەرەوەی خاک وشک بوو",
+     "گەرمای ١٨-٢٧ پلە و شێی هەوا"
+    ],
+    "en": [
+     "Indirect light",
+     "When the top of the soil is dry",
+     "18-27°C and humid air"
+    ],
+    "ar": [
+     "إضاءة غير مباشرة",
+     "عندما يجف سطح التربة",
+     "حرارة ١٨-٢٧ درجة ورطوبة في الهواء"
+    ],
+    "bad": [
+     "ڕۆناهیا نەڕاستەوخۆ",
+     "دەمێ سەرێ ئاخێ هشک بوو",
+     "گەرماتیا ١٨-٢٧ پلە و شێ د هەوای دا"
+    ],
+    "kmr": [
+     "Ronahiya nerasterast",
+     "Gava ser axê zuwa bû",
+     "18-27°C û hewaya bi şilî"
+    ],
+    "lv": [
+     2,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": 6,
@@ -271,7 +436,40 @@
    "photos": [
     "images/p6-my5m2zip.jpg"
    ],
-   "extra": []
+   "extra": [],
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی ناوەندی ناڕاستەوخۆ",
+     "کاتێک نیوەی سەرەوەی خاک وشک بوو",
+     "ئاوی پاڵێوراو یان ماوەیەک دانراو باشترە"
+    ],
+    "en": [
+     "Medium indirect light",
+     "When the top half of the soil is dry",
+     "Filtered or rested water is better"
+    ],
+    "ar": [
+     "إضاءة متوسطة غير مباشرة",
+     "عندما يجف النصف العلوي من التربة",
+     "يفضل ماء مصفى أو متروك لفترة"
+    ],
+    "bad": [
+     "ڕۆناهیا ناڤنجی یا نەڕاستەوخۆ",
+     "دەمێ نیڤا سەرێ ئاخێ هشک بوو",
+     "ئاڤا پالێوتی یان دانای چێترە"
+    ],
+    "kmr": [
+     "Ronahiya navîn a nerasterast",
+     "Gava nîvê jorîn ê axê zuwa bû",
+     "Ava parzûnkirî an rawestandî baştir e"
+    ],
+    "lv": [
+     2,
+     2,
+     2
+    ]
+   }
   },
   {
    "id": 7,
@@ -314,7 +512,40 @@
    "photos": [
     "images/p7-my5m4cqf.jpg"
    ],
-   "extra": []
+   "extra": [],
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی زۆری ناڕاستەوخۆ",
+     "کاتێک سەرەوەی خاک وشک بوو، ئاو لەسەر گەڵا مەکە",
+     "هەوای باش و شێی ناوەندی"
+    ],
+    "en": [
+     "Bright indirect light",
+     "When the top is dry; keep water off the leaves",
+     "Good air flow and some humidity"
+    ],
+    "ar": [
+     "إضاءة ساطعة غير مباشرة",
+     "عندما يجف السطح دون رش الأوراق",
+     "تهوية جيدة ورطوبة متوسطة"
+    ],
+    "bad": [
+     "ڕۆناهیا باش یا نەڕاستەوخۆ",
+     "دەمێ سەرێ ئاخێ هشک بوو، ئاڤێ ل بەلگان نەدە",
+     "هەوایەکێ باش و شێ یا ناڤنجی"
+    ],
+    "kmr": [
+     "Ronahiya geş a nerasterast",
+     "Gava ser axê zuwa bû; av li pelan neke",
+     "Hewaya baş û hinek şilî"
+    ],
+    "lv": [
+     3,
+     2,
+     2
+    ]
+   }
   },
   {
    "id": 8,
@@ -357,7 +588,40 @@
    "photos": [
     "images/p8-my5m4ptz.jpg"
    ],
-   "extra": []
+   "extra": [],
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی زۆری ناڕاستەوخۆ",
+     "هەفتەی جارێک، کاتێک سەرەوەی خاک وشک بوو",
+     "داری پاڵپشت و شوێنی فراوان"
+    ],
+    "en": [
+     "Bright indirect light",
+     "About weekly, when the top is dry",
+     "A support pole and room to grow"
+    ],
+    "ar": [
+     "إضاءة ساطعة غير مباشرة",
+     "أسبوعياً تقريباً عند جفاف السطح",
+     "دعامة ومساحة واسعة"
+    ],
+    "bad": [
+     "ڕۆناهیا باش یا نەڕاستەوخۆ",
+     "حەفتیێ جارەکێ، دەمێ سەرێ ئاخێ هشک بوو",
+     "دارەکێ پشتگیر و جهێ فرەه"
+    ],
+    "kmr": [
+     "Ronahiya geş a nerasterast",
+     "Heftê carekê, gava ser axê zuwa bû",
+     "Stûneke piştgir û cihê fireh"
+    ],
+    "lv": [
+     3,
+     2,
+     2
+    ]
+   }
   },
   {
    "id": 9,
@@ -400,7 +664,40 @@
    "photos": [
     "images/p9-my5m50tq.jpg"
    ],
-   "extra": []
+   "extra": [],
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی ناوەندی ناڕاستەوخۆ",
+     "خاک کەمێک تەڕ بێت، نەک لیتە",
+     "شێی هەوا و بڕینی لقی درێژ"
+    ],
+    "en": [
+     "Medium indirect light",
+     "Keep slightly moist, not soggy",
+     "Humidity; trim long stems"
+    ],
+    "ar": [
+     "إضاءة متوسطة غير مباشرة",
+     "تربة رطبة قليلاً دون إغراق",
+     "رطوبة وقص الأغصان الطويلة"
+    ],
+    "bad": [
+     "ڕۆناهیا ناڤنجی یا نەڕاستەوخۆ",
+     "ئاخ کێمەک تەڕ بیت، نە حەری",
+     "شێ د هەوای دا و بڕینا چەقێن درێژ"
+    ],
+    "kmr": [
+     "Ronahiya navîn a nerasterast",
+     "Ax hinek şil be, ne herî",
+     "Şilî; çiqên dirêj bibire"
+    ],
+    "lv": [
+     2,
+     2,
+     3
+    ]
+   }
   },
   {
    "id": 10,
@@ -443,7 +740,40 @@
    "photos": [
     "images/p10-my5m5tzg.jpg"
    ],
-   "extra": []
+   "extra": [],
+   "care": {
+    "place": "in",
+    "ckb": [
+     "کەم تا ناوەندی، بەبێ خۆری ڕاستەوخۆ",
+     "کاتێک سەرەوەی خاک وشک بوو",
+     "گەرما، دوور لە سەرمای خوار ١٥ پلە"
+    ],
+    "en": [
+     "Low to medium, no direct sun",
+     "When the top is dry",
+     "Warmth; keep above 15°C"
+    ],
+    "ar": [
+     "قليلة إلى متوسطة دون شمس مباشرة",
+     "عندما يجف السطح",
+     "دفء لا يقل عن ١٥ درجة"
+    ],
+    "bad": [
+     "کێم تا ناڤنجی، بێی ڕۆژا ڕاستەوخۆ",
+     "دەمێ سەرێ ئاخێ هشک بوو",
+     "گەرماتی، نە کێمتر ژ ١٥ پلەیان"
+    ],
+    "kmr": [
+     "Kêm heta navîn, bêyî tava rasterast",
+     "Gava ser axê zuwa bû",
+     "Germahî; ji 15°C kêmtir nebe"
+    ],
+    "lv": [
+     1,
+     2,
+     2
+    ]
+   }
   },
   {
    "id": 11,
@@ -486,7 +816,40 @@
    "photos": [
     "images/p11-my5m69ya.jpg"
    ],
-   "extra": []
+   "extra": [],
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی ناڕاستەوخۆ",
+     "کاتێک سەرەوەی خاک وشک بوو",
+     "شێی هەوا و داری پاڵپشت بۆ جۆرە سەرکەوتووەکان"
+    ],
+    "en": [
+     "Indirect light",
+     "When the top is dry",
+     "Humidity; a support for climbing types"
+    ],
+    "ar": [
+     "إضاءة غير مباشرة",
+     "عندما يجف السطح",
+     "رطوبة ودعامة للأنواع المتسلقة"
+    ],
+    "bad": [
+     "ڕۆناهیا نەڕاستەوخۆ",
+     "دەمێ سەرێ ئاخێ هشک بوو",
+     "شێ و دارەکێ پشتگیر بۆ جورێن هەلدکێشن"
+    ],
+    "kmr": [
+     "Ronahiya nerasterast",
+     "Gava ser axê zuwa bû",
+     "Şilî û piştgir ji bo cûreyên hildikişin"
+    ],
+    "lv": [
+     2,
+     2,
+     2
+    ]
+   }
   },
   {
    "id": 12,
@@ -529,7 +892,40 @@
    "photos": [
     "images/p12-my5m6sio.jpg"
    ],
-   "extra": []
+   "extra": [],
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی ناوەندی ناڕاستەوخۆ",
+     "خاک تەڕێکی مامناوەند بێت، گەڵای شۆڕبووەوە نیشانەی تینووێتییە",
+     "شێی هەوا و گەرمای ١٨-٢٦ پلە"
+    ],
+    "en": [
+     "Medium indirect light",
+     "Keep moderately moist; drooping means thirsty",
+     "Humidity and 18-26°C"
+    ],
+    "ar": [
+     "إضاءة متوسطة غير مباشرة",
+     "تربة رطبة باعتدال، وتدلي الأوراق علامة العطش",
+     "رطوبة وحرارة ١٨-٢٦ درجة"
+    ],
+    "bad": [
+     "ڕۆناهیا ناڤنجی یا نەڕاستەوخۆ",
+     "ئاخ نیڤ تەڕ بیت، شۆڕبوونا بەلگان نیشانا تێهنێبوونێیە",
+     "شێ و گەرماتیا ١٨-٢٦ پلە"
+    ],
+    "kmr": [
+     "Ronahiya navîn a nerasterast",
+     "Ax nermşil be; daketina pelan nîşana tîbûnê ye",
+     "Şilî û 18-26°C"
+    ],
+    "lv": [
+     2,
+     3,
+     3
+    ]
+   }
   },
   {
    "id": 13,
@@ -572,7 +968,40 @@
    "photos": [
     "images/p13-my5n0quj.jpg"
    ],
-   "extra": []
+   "extra": [],
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی باشی ناڕاستەوخۆ",
+     "هەفتەی ١-٢ جار",
+     "خاکی ئاسایی و هەڵواسین"
+    ],
+    "en": [
+     "Bright indirect light",
+     "Once or twice a week",
+     "Normal soil; good in a hanging pot"
+    ],
+    "ar": [
+     "إضاءة جيدة غير مباشرة",
+     "مرة أو مرتين أسبوعياً",
+     "تربة عادية ويناسبها التعليق"
+    ],
+    "bad": [
+     "ڕۆناهیا باش یا نەڕاستەوخۆ",
+     "حەفتیێ ١-٢ جاران",
+     "ئاخا ئاسایی و داهێلان"
+    ],
+    "kmr": [
+     "Ronahiya baş a nerasterast",
+     "Heftê 1-2 caran",
+     "Axa asayî; daliqandin baş e"
+    ],
+    "lv": [
+     3,
+     2,
+     2
+    ]
+   }
   },
   {
    "id": 14,
@@ -615,7 +1044,40 @@
    "photos": [
     "images/p14-my5n18in.jpg"
    ],
-   "extra": []
+   "extra": [],
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی ناوەندی، بەبێ خۆری ڕاستەوخۆ",
+     "ڕەگ لە ناو ئاو بێت، هەفتانە ئاوەکە بگۆڕە",
+     "ئاوی بێ کلۆر (ماوەیەک دانراو)"
+    ],
+    "en": [
+     "Medium light, no direct sun",
+     "Keep roots in water and change it weekly",
+     "Chlorine-free (rested) water"
+    ],
+    "ar": [
+     "إضاءة متوسطة دون شمس مباشرة",
+     "تبقى الجذور في الماء ويغيّر أسبوعياً",
+     "ماء خالٍ من الكلور (متروك لفترة)"
+    ],
+    "bad": [
+     "ڕۆناهیا ناڤنجی، بێی ڕۆژا ڕاستەوخۆ",
+     "ڕەه د ناڤ ئاڤێ دا بن، هەر حەفتی ئاڤێ بگوهۆڕە",
+     "ئاڤا بێ کلۆر (دانای)"
+    ],
+    "kmr": [
+     "Ronahiya navîn, bêyî tava rasterast",
+     "Reh di avê de bin; heftane avê biguhere",
+     "Ava bê klor (rawestandî)"
+    ],
+    "lv": [
+     2,
+     3,
+     2
+    ]
+   }
   },
   {
    "id": 15,
@@ -658,7 +1120,40 @@
    "photos": [
     "images/p15-my5n1m32.jpg"
    ],
-   "extra": []
+   "extra": [],
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی ناڕاستەوخۆی نەرم",
+     "خاک هەمیشە کەمێک تەڕ بێت",
+     "شێی هەوای زۆر"
+    ],
+    "en": [
+     "Soft indirect light",
+     "Keep the soil always slightly moist",
+     "High humidity"
+    ],
+    "ar": [
+     "إضاءة خافتة غير مباشرة",
+     "تبقى التربة رطبة قليلاً دائماً",
+     "رطوبة عالية"
+    ],
+    "bad": [
+     "ڕۆناهیا نەرم یا نەڕاستەوخۆ",
+     "ئاخ هەردەم کێمەک تەڕ بیت",
+     "شێ یا زێدە د هەوای دا"
+    ],
+    "kmr": [
+     "Ronahiya nerm a nerasterast",
+     "Ax her tim hinek şil be",
+     "Şiliya zêde"
+    ],
+    "lv": [
+     2,
+     3,
+     3
+    ]
+   }
   },
   {
    "id": 16,
@@ -701,7 +1196,40 @@
    "photos": [
     "images/p16-my5n26wj.jpg"
    ],
-   "extra": []
+   "extra": [],
+   "care": {
+    "place": "both",
+    "ckb": [
+     "ڕووناکی زۆر و خۆری نەرم",
+     "کاتێک خاک وشک بوو",
+     "خاکی لماوی، زستان بیهێنە ژوورەوە"
+    ],
+    "en": [
+     "Lots of light and gentle sun",
+     "When the soil is dry",
+     "Sandy soil; bring in for winter"
+    ],
+    "ar": [
+     "ضوء كثير وشمس لطيفة",
+     "عندما تجف التربة",
+     "تربة رملية وتُدخل شتاءً"
+    ],
+    "bad": [
+     "ڕۆناهیا زێدە و ڕۆژا نەرم",
+     "دەمێ ئاخ هشک بوو",
+     "ئاخا ب خیز، زڤستانێ بینە ژوور"
+    ],
+    "kmr": [
+     "Gelek ronahî û tava nerm",
+     "Gava ax zuwa bû",
+     "Axa bi qûm; zivistanê bîne hundir"
+    ],
+    "lv": [
+     3,
+     1,
+     1
+    ]
+   }
   },
   {
    "id": 17,
@@ -744,7 +1272,40 @@
    "photos": [
     "images/p17-my5n2n2h.jpg"
    ],
-   "extra": []
+   "extra": [],
+   "care": {
+    "place": "both",
+    "ckb": [
+     "لانیکەم ٦ کاتژمێر خۆر",
+     "کاتێک سەرەوەی خاک وشک بوو، هاوین زیاتر",
+     "هەوای باش، پەین لە وەرزی گوڵکردن، باشتر لە دەرەوە"
+    ],
+    "en": [
+     "At least 6 hours of sun",
+     "When the top is dry; more in summer",
+     "Fresh air and feeding in bloom; does best outdoors"
+    ],
+    "ar": [
+     "٦ ساعات شمس على الأقل",
+     "عندما يجف السطح، وأكثر صيفاً",
+     "تهوية وتسميد وقت الإزهار، والأفضل خارجاً"
+    ],
+    "bad": [
+     "کێمتر نە ٦ دەمژمێر ڕۆژ",
+     "دەمێ سەرێ ئاخێ هشک بوو، هاڤینێ زێدەتر",
+     "هەوایەکێ باش و زبل ل دەمێ گولدانێ، ژدەرڤە چێترە"
+    ],
+    "kmr": [
+     "Herî kêm 6 saet tav",
+     "Gava ser axê zuwa bû; havînê zêdetir",
+     "Hewaya paqij û gubre di dema gulan de; li derve çêtir e"
+    ],
+    "lv": [
+     3,
+     2,
+     2
+    ]
+   }
   },
   {
    "id": 18,
@@ -806,6 +1367,39 @@
      "Wê ji bayê sar û sobeyê dûr bixe û cihê wê neguhere.",
      "Wê li cihekî ronî û neguhêrbar deyne, gava 2-3 cm ji ser axê zuwa bû av bide.",
      "Piştî 14 rojan binêre ka weşandina pelan kêm bûye."
+    ]
+   },
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی زۆری ناڕاستەوخۆ",
+     "کاتێک ٢-٣ سم سەرەوەی خاک وشک بوو",
+     "شوێنی جێگیر، دوور لە بای سارد"
+    ],
+    "en": [
+     "Bright indirect light",
+     "When the top 2-3 cm is dry",
+     "A steady spot away from draughts"
+    ],
+    "ar": [
+     "إضاءة ساطعة غير مباشرة",
+     "عندما تجف ٢-٣ سم من السطح",
+     "مكان ثابت بعيد عن تيارات الهواء"
+    ],
+    "bad": [
+     "ڕۆناهیا باش یا نەڕاستەوخۆ",
+     "دەمێ ٢-٣ سم یێن سەرێ ئاخێ هشک بوون",
+     "جهەکێ نەگوهۆڕ، دوور ژ بایێ سار"
+    ],
+    "kmr": [
+     "Ronahiya geş a nerasterast",
+     "Gava 2-3 cm ji ser axê zuwa bû",
+     "Cihekî neguhêrbar, dûrî bayê sar"
+    ],
+    "lv": [
+     3,
+     2,
+     2
     ]
    }
   },
@@ -870,6 +1464,39 @@
      "Tenê gava nîvê jorîn ê axê zuwa bû av bide, rehên rizî bibire û axê biguhere.",
      "Piştî 14 rojan li pelên nû binêre."
     ]
+   },
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی زۆری ناڕاستەوخۆ",
+     "کاتێک نیوەی سەرەوەی خاک وشک بوو",
+     "خاکی ئاوڕۆ و بڕینی لقی درێژ"
+    ],
+    "en": [
+     "Bright indirect light",
+     "When the top half is dry",
+     "Free-draining soil; prune long stems"
+    ],
+    "ar": [
+     "إضاءة ساطعة غير مباشرة",
+     "عندما يجف النصف العلوي",
+     "تربة جيدة التصريف وتقليم الأغصان الطويلة"
+    ],
+    "bad": [
+     "ڕۆناهیا باش یا نەڕاستەوخۆ",
+     "دەمێ نیڤا سەرێ ئاخێ هشک بوو",
+     "ئاخا ئاڤڕێژ و بڕینا چەقێن درێژ"
+    ],
+    "kmr": [
+     "Ronahiya geş a nerasterast",
+     "Gava nîvê jorîn zuwa bû",
+     "Axa avrêj; çiqên dirêj bibire"
+    ],
+    "lv": [
+     3,
+     2,
+     2
+    ]
    }
   },
   {
@@ -932,6 +1559,39 @@
      "Saksiyê 10 deqîqeyan têxe nav avê heta ax têr bibe, paşê bila ava zêde biherike.",
      "Her roj axê kontrol bike û gava ser wê zuwa bû av bide, wê nêzîkî pencereyeke ronî deyne.",
      "Piştî 7 rojan binêre ka çiqên wê sax in."
+    ]
+   },
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی زۆر نزیک پەنجەرە",
+     "ڕۆژانە خاک بپشکنە و نەهێڵە بە تەواوی وشک بێت",
+     "بڕین و داڕشتنی بەردەوام و پەینی کەم"
+    ],
+    "en": [
+     "Lots of light near a window",
+     "Check daily; never let it dry out fully",
+     "Regular pruning and shaping, light feeding"
+    ],
+    "ar": [
+     "ضوء كثير قرب النافذة",
+     "افحصها يومياً ولا تدعها تجف تماماً",
+     "تقليم وتشكيل منتظم وسماد خفيف"
+    ],
+    "bad": [
+     "ڕۆناهیا زێدە ل نێزیک پەنجەرێ",
+     "هەر ڕۆژ ئاخێ بپشکنە و نەهێلە ب تەمامی هشک ببیت",
+     "بڕین و شکلدانا بەردەوام و کێمەک زبل"
+    ],
+    "kmr": [
+     "Gelek ronahî li ber pencereyê",
+     "Her roj kontrol bike; nehêle bi temamî zuwa bibe",
+     "Birîn û şekildana birêkûpêk, hindik gubre"
+    ],
+    "lv": [
+     3,
+     2,
+     2
     ]
    }
   },
@@ -996,6 +1656,39 @@
      "Axeke sivik û avrêj bi kar bîne, gava ser axê zuwa bû av bide, mehê carekê hinekî gubre bide.",
      "Piştî 30 rojan binêre ka bişkojên nû derketine."
     ]
+   },
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی زۆری ناڕاستەوخۆ",
+     "کاتێک سەرەوەی خاک وشک بوو",
+     "خاکی سووک، شێی هەوا و پەینی گوڵ"
+    ],
+    "en": [
+     "Bright indirect light",
+     "When the top is dry",
+     "Light soil, humidity and flower feed"
+    ],
+    "ar": [
+     "إضاءة ساطعة غير مباشرة",
+     "عندما يجف السطح",
+     "تربة خفيفة ورطوبة وسماد أزهار"
+    ],
+    "bad": [
+     "ڕۆناهیا باش یا نەڕاستەوخۆ",
+     "دەمێ سەرێ ئاخێ هشک بوو",
+     "ئاخا سڤک، شێ و زبلێ گولان"
+    ],
+    "kmr": [
+     "Ronahiya geş a nerasterast",
+     "Gava ser axê zuwa bû",
+     "Axa sivik, şilî û gubreya gulan"
+    ],
+    "lv": [
+     3,
+     2,
+     3
+    ]
    }
   },
   {
@@ -1058,6 +1751,39 @@
      "Wê ji bayê sar û pencereya sar dûr bixe û ava bin saksiyê birijîne.",
      "Wê li cihekî ronî û germ (18-22 pile) deyne û tenê gava ser axê zuwa bû av bide.",
      "Piştî 10 rojan binêre ka weşandin rawestiyaye."
+    ]
+   },
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی زۆر",
+     "کاتێک سەرەوەی خاک وشک بوو",
+     "گەرمای ١٨-٢٢ پلە، دوور لە سەرما"
+    ],
+    "en": [
+     "Bright light",
+     "When the top is dry",
+     "18-22°C, away from cold"
+    ],
+    "ar": [
+     "ضوء ساطع",
+     "عندما يجف السطح",
+     "حرارة ١٨-٢٢ درجة بعيداً عن البرد"
+    ],
+    "bad": [
+     "ڕۆناهیا باش",
+     "دەمێ سەرێ ئاخێ هشک بوو",
+     "گەرماتیا ١٨-٢٢ پلە، دوور ژ سەرمایێ"
+    ],
+    "kmr": [
+     "Ronahiya geş",
+     "Gava ser axê zuwa bû",
+     "18-22°C, dûrî sermayê"
+    ],
+    "lv": [
+     3,
+     2,
+     2
     ]
    }
   },
@@ -1122,6 +1848,39 @@
      "Axa sivik û avrêj bi kar bîne û tenê gava nîvê axê zuwa bû av bide. Çiqekî sax dikarî ji nû ve biçînî.",
      "Piştî 14 rojan binêre ka rizîn belav nebûye."
     ]
+   },
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی ناوەندی تا باشی ناڕاستەوخۆ",
+     "کاتێک نیوەی خاک وشک بوو",
+     "خاکی سووک و ئینجانەی بچووک"
+    ],
+    "en": [
+     "Medium to bright indirect light",
+     "When half the soil is dry",
+     "Light soil and a small pot"
+    ],
+    "ar": [
+     "إضاءة متوسطة إلى ساطعة غير مباشرة",
+     "عندما يجف نصف التربة",
+     "تربة خفيفة وأصيص صغير"
+    ],
+    "bad": [
+     "ڕۆناهیا ناڤنجی تا باش یا نەڕاستەوخۆ",
+     "دەمێ نیڤا ئاخێ هشک بوو",
+     "ئاخا سڤک و ئینجانەیا بچویک"
+    ],
+    "kmr": [
+     "Ronahiya navîn heta geş a nerasterast",
+     "Gava nîvê axê zuwa bû",
+     "Axa sivik û saksiya biçûk"
+    ],
+    "lv": [
+     2,
+     1,
+     2
+    ]
    }
   },
   {
@@ -1182,6 +1941,39 @@
      "Avdanê rawestîne û rehan kontrol bike.",
      "Rehên rizî bibire û di axa bi qûm de biçîne, gava ax heta kûr zuwa bû av bide, gelek ronahî dixwaze.",
      "Piştî 21 rojan qurm kontrol bike."
+    ]
+   },
+   "care": {
+    "place": "both",
+    "ckb": [
+     "ڕووناکی زۆر و خۆر",
+     "کاتێک خاک تا قووڵایی وشک بوو",
+     "خاکی لماوی، زستان لە سەرمای توند بیپارێزە"
+    ],
+    "en": [
+     "Plenty of light and sun",
+     "When the soil is dry deep down",
+     "Sandy soil; protect from hard frost"
+    ],
+    "ar": [
+     "ضوء كثير وشمس",
+     "عندما تجف التربة في العمق",
+     "تربة رملية وحماية من البرد الشديد"
+    ],
+    "bad": [
+     "ڕۆناهیا زێدە و ڕۆژ",
+     "دەمێ ئاخ هەتا کویراتیێ هشک بوو",
+     "ئاخا ب خیز، زڤستانێ ژ سەرمایا دژوار بپارێزە"
+    ],
+    "kmr": [
+     "Gelek ronahî û tav",
+     "Gava ax heta kûr zuwa bû",
+     "Axa bi qûm; ji sermaya dijwar biparêze"
+    ],
+    "lv": [
+     3,
+     1,
+     1
     ]
    }
   },
@@ -1246,6 +2038,39 @@
      "Axê nermşil bihêle lê ne herî, şiliya hewayê zêde bike û ronahiya nerasterast a baş bidê.",
      "Piştî 14 rojan li pelê nû binêre."
     ]
+   },
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی زۆری ناڕاستەوخۆ",
+     "خاک تەڕێکی مامناوەند بێت، زستان کەمتر",
+     "گەرما و شێی هەوای زۆر"
+    ],
+    "en": [
+     "Bright indirect light",
+     "Evenly moist; less in winter",
+     "Warmth and high humidity"
+    ],
+    "ar": [
+     "إضاءة ساطعة غير مباشرة",
+     "تربة رطبة باعتدال، وأقل شتاءً",
+     "دفء ورطوبة عالية"
+    ],
+    "bad": [
+     "ڕۆناهیا باش یا نەڕاستەوخۆ",
+     "ئاخ نیڤ تەڕ بیت، زڤستانێ کێمتر",
+     "گەرماتی و شێ یا زێدە"
+    ],
+    "kmr": [
+     "Ronahiya geş a nerasterast",
+     "Ax nermşil be; zivistanê kêmtir",
+     "Germahî û şiliya zêde"
+    ],
+    "lv": [
+     3,
+     3,
+     3
+    ]
    }
   },
   {
@@ -1306,6 +2131,39 @@
      "Wê bibe cihekî pir ronî, dûrî bayê sar.",
      "Tava nerm a sibehê bidê, axê nermşil bihêle û şiliya hewayê zêde bike.",
      "Piştî 21 rojan rengê pelên nû bide ber hev."
+    ]
+   },
+   "care": {
+    "place": "in",
+    "ckb": [
+     "ڕووناکی زۆر و خۆری نەرمی بەیانی",
+     "خاک تەڕێکی مامناوەند بێت",
+     "گەرما و شێ، دوور لە بای سارد"
+    ],
+    "en": [
+     "Very bright, gentle morning sun",
+     "Keep moderately moist",
+     "Warmth and humidity, no cold draughts"
+    ],
+    "ar": [
+     "ضوء قوي وشمس صباح لطيفة",
+     "تربة رطبة باعتدال",
+     "دفء ورطوبة بعيداً عن الهواء البارد"
+    ],
+    "bad": [
+     "ڕۆناهیا زێدە و ڕۆژا نەرم یا سپێدێ",
+     "ئاخ نیڤ تەڕ بیت",
+     "گەرماتی و شێ، دوور ژ بایێ سار"
+    ],
+    "kmr": [
+     "Pir ronî û tava nerm a sibehê",
+     "Ax nermşil be",
+     "Germahî û şilî, dûrî bayê sar"
+    ],
+    "lv": [
+     3,
+     2,
+     3
     ]
    }
   },
@@ -1368,6 +2226,39 @@
      "Rojane çend saetan tavê bidê, di bihar û havînê de mehê du caran gubre bide û pir caran saksiyê neguhere.",
      "Di demsala mezinbûnê de her meh lê binêre."
     ]
+   },
+   "care": {
+    "place": "both",
+    "ckb": [
+     "خۆر و ڕووناکی زۆر",
+     "هاوین بە ڕێکی، زستان کەمتر",
+     "ئینجانەی گەورە و پەین، زستان لە سەرما بیپارێزە"
+    ],
+    "en": [
+     "Sun and very bright light",
+     "Regularly in summer, less in winter",
+     "A large pot and feeding; protect from frost"
+    ],
+    "ar": [
+     "شمس وضوء قوي",
+     "بانتظام صيفاً وأقل شتاءً",
+     "أصيص كبير وسماد وحماية من البرد"
+    ],
+    "bad": [
+     "ڕۆژ و ڕۆناهیا زێدە",
+     "هاڤینێ ب ڕێکی، زڤستانێ کێمتر",
+     "ئینجانەیا مەزن و زبل، زڤستانێ ژ سەرمایێ بپارێزە"
+    ],
+    "kmr": [
+     "Tav û ronahiya pir",
+     "Havînê bi rêkûpêk, zivistanê kêmtir",
+     "Saksiya mezin û gubre; ji sermayê biparêze"
+    ],
+    "lv": [
+     3,
+     2,
+     2
+    ]
    }
   },
   {
@@ -1428,6 +2319,39 @@
      "Wê bibe derve an cihekî ku tava rasterast lê bide.",
      "Axa bi qûm bi kar bîne, tenê gava zuwa bû av bide û gulên çilmisî jê bike.",
      "Piştî 14 rojan binêre ka bişkojên nû derketine."
+    ]
+   },
+   "care": {
+    "place": "out",
+    "ckb": [
+     "خۆری ڕاستەوخۆ، لانیکەم ٦ کاتژمێر",
+     "کاتێک خاک وشک بوو",
+     "خاکی لماوی، ڕووەکی هاوینەیە و سەرما ناگرێت"
+    ],
+    "en": [
+     "Direct sun, at least 6 hours",
+     "When the soil is dry",
+     "Sandy soil; a summer plant that cannot take frost"
+    ],
+    "ar": [
+     "شمس مباشرة ٦ ساعات على الأقل",
+     "عندما تجف التربة",
+     "تربة رملية، نبات صيفي لا يتحمل البرد"
+    ],
+    "bad": [
+     "ڕۆژا ڕاستەوخۆ، کێمتر نە ٦ دەمژمێر",
+     "دەمێ ئاخ هشک بوو",
+     "ئاخا ب خیز، ڕووەکێ هاڤینێیە و سەرمایێ ڕاناگریت"
+    ],
+    "kmr": [
+     "Tava rasterast, herî kêm 6 saet",
+     "Gava ax zuwa bû",
+     "Axa bi qûm; riweka havînê ye, sermayê hilnagire"
+    ],
+    "lv": [
+     3,
+     1,
+     1
     ]
    }
   },
@@ -1490,6 +2414,39 @@
      "Hewayeke baş bidê, avê nerijîne ser pelan û heke dewam kir dermanê dijî kufikê li gorî nivîsa ser paketê bi kar bîne.",
      "Piştî 10 rojan pelên nû kontrol bike."
     ]
+   },
+   "care": {
+    "place": "out",
+    "ckb": [
+     "خۆر، بەتایبەت خۆری بەیانی",
+     "خاک تەڕێکی مامناوەند بێت",
+     "هەوای باش و کەشی فێنک، لە ژوورەوە کاتییە"
+    ],
+    "en": [
+     "Sun, especially morning sun",
+     "Keep moderately moist",
+     "Fresh air and cool weather; only short stays indoors"
+    ],
+    "ar": [
+     "شمس وخاصة شمس الصباح",
+     "تربة رطبة باعتدال",
+     "تهوية وجو معتدل البرودة، ووجودها داخلاً مؤقت"
+    ],
+    "bad": [
+     "ڕۆژ، ب تایبەتی ڕۆژا سپێدێ",
+     "ئاخ نیڤ تەڕ بیت",
+     "هەوایەکێ باش و کەشەکێ هێنک، د مالدا تنێ دەمکی"
+    ],
+    "kmr": [
+     "Tav, bi taybetî tava sibehê",
+     "Ax nermşil be",
+     "Hewaya paqij û hênik; li hundir tenê demkî"
+    ],
+    "lv": [
+     3,
+     2,
+     2
+    ]
    }
   },
   {
@@ -1551,6 +2508,39 @@
      "Serê çiqan jê bike da ku tijîtir bibe, axê nermşil bihêle û bişkojên gulan rake.",
      "Piştî 14 rojan li rengê pelên nû binêre."
     ]
+   },
+   "care": {
+    "place": "both",
+    "ckb": [
+     "ڕووناکی زۆر، بەبێ خۆری توندی نیوەڕۆ",
+     "خاک تەڕێکی مامناوەند بێت",
+     "گەرما، سەری لقەکان لێبکەرەوە، زستان بیهێنە ژوورەوە"
+    ],
+    "en": [
+     "Bright, no harsh midday sun",
+     "Keep moderately moist",
+     "Warmth; pinch the tips; bring in for winter"
+    ],
+    "ar": [
+     "ضوء ساطع دون شمس الظهيرة القوية",
+     "تربة رطبة باعتدال",
+     "دفء وقرص الأطراف وإدخالها شتاءً"
+    ],
+    "bad": [
+     "ڕۆناهیا باش، بێی ڕۆژا دژوار یا نیڤرۆ",
+     "ئاخ نیڤ تەڕ بیت",
+     "گەرماتی، سەرێ چەقان ژێڤەکە، زڤستانێ بینە ژوور"
+    ],
+    "kmr": [
+     "Ronahiya geş, bêyî tava tûj a nîvro",
+     "Ax nermşil be",
+     "Germahî; serê çiqan jê bike; zivistanê bîne hundir"
+    ],
+    "lv": [
+     3,
+     2,
+     2
+    ]
    }
   },
   {
@@ -1611,6 +2601,39 @@
      "Avdanê rawestîne û çiqên rizî bibire.",
      "Axa bi qûm û saksiya qulkirî bi kar bîne, tenê gava zuwa bû av bide û taveke baş bidê.",
      "Piştî 14 rojan binêre ka rizîn belav nebûye."
+    ]
+   },
+   "care": {
+    "place": "out",
+    "ckb": [
+     "خۆر تا نیوە سێبەر",
+     "کاتێک خاک وشک بوو",
+     "خاکی لماوی، لە سەرمای توند بیپارێزە"
+    ],
+    "en": [
+     "Full sun to part shade",
+     "When the soil is dry",
+     "Sandy soil; protect from frost"
+    ],
+    "ar": [
+     "شمس كاملة إلى نصف ظل",
+     "عندما تجف التربة",
+     "تربة رملية وحماية من البرد الشديد"
+    ],
+    "bad": [
+     "ڕۆژ تا نیڤ سیبەر",
+     "دەمێ ئاخ هشک بوو",
+     "ئاخا ب خیز، ژ سەرمایا دژوار بپارێزە"
+    ],
+    "kmr": [
+     "Tav heta nîvsî",
+     "Gava ax zuwa bû",
+     "Axa bi qûm; ji sermayê biparêze"
+    ],
+    "lv": [
+     3,
+     1,
+     1
     ]
    }
   }
