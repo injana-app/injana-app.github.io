@@ -50,7 +50,7 @@ function draw(){
   const p=P.plants.find(x=>'#p-'+x.id===location.hash);
   if(p){
     const s=p.scan_symptoms,head=el('div');head.append(el('h1','',p.name_ku),el('div','mut',p.name_en+' · '+p.name_scientific));
-    if(TOXIC.includes(p.id))head.append(el('div','toxic','⚠ ژەهراوییە ئەگەر بخورێت: لە دەستی منداڵ و ئاژەڵی ماڵەوە دووری بخەرەوە.'));
+    if(TOXIC.includes(p.id)||p.toxic)head.append(el('div','toxic','⚠ ژەهراوییە ئەگەر بخورێت: لە دەستی منداڵ و ئاژەڵی ماڵەوە دووری بخەرەوە.'));
     const back=el('a','back','→ هەموو گوڵەکان');back.href='#';
     m.replaceChildren(back,head,
       issue(p.issue_ku,{location:s.location,visual:s.visual,closeup:s.macro_hint,urgent:p.emergency_24h,treatment:p.treatment_ku,follow:p.followup_note},photos(p)),

@@ -84,7 +84,7 @@ function calBtn(p){
 function card(p,full){
   const n=daysLeft(p);
   return `<div class="card"><div class="row">${p.photo?`<img class="thumb" src="${esc(p.photo)}" alt="">`:'<div class="thumb"></div>'}
-  <div class="grow"><b>${esc(p.name)}</b><div class="mut">${p.guide?esc(info(byId(p.guide))[0]):t('types')[p.type]} · ${t(p.out?'out':'in')}</div>
+  <div class="grow"><b>${esc(p.name)}</b><div class="mut">${p.guide&&byId(p.guide)?esc(info(byId(p.guide))[0]):t('types')[p.type]} · ${t(p.out?'out':'in')}</div>
   ${p.check?(checkLeft(p)<=0?`<button data-checked="${p.id}" class="due">${t('recheck')}</button>`:`<div class="mut">${t('recheckin').replace('{n}',num(checkLeft(p)))}</div>`):''}
   <div class="${n<=0?'due':'mut'}">${n<=0?t('due'):t('next').replace('{n}',num(n))}</div></div>
   <button class="btn" data-water="${p.id}">${t('water')}</button></div>
@@ -174,7 +174,7 @@ function checkCard(){
 }
 // focus: id of an added problem that the photo matched; matched: the card answers the user's photo
 function guideCard(id,focus,matched){
-  const p=byId(id),x=info(p),part=(h,v)=>`<div><b>${h}</b><div>${esc(v)}</div></div>`;
+  const p=byId(id),x=info(p),part=(h,v)=>v?`<div><b>${h}</b><div>${esc(v)}</div></div>`:'';
   const col='display:flex;flex-direction:column;gap:10px';
   const f=focus&&(p.extra||[]).find(e=>e.id===focus);
   const urgent=v=>v?`<div class="urgent" style="${URG}"><b>🚨 ${t('urgent')}</b><div>${esc(v)}</div></div>`:'';
@@ -185,7 +185,8 @@ function guideCard(id,focus,matched){
   ${part(t('where'),x[2])}${part(t('signs'),x[3])}${part(t('closeup'),x[4])}${photos(p.photos)}`;
   let h=`<div class="card guide" style="${col}">
   <div><h2 style="margin:0">${esc(x[0])}</h2><div class="mut" dir="ltr">${esc(p.name_en)} · ${esc(p.name_scientific)}</div></div>
-  ${TOXIC.includes(p.id)?`<div class="due toxic">⚠ ${t('toxic')}</div>`:''}
+  ${TOXIC.includes(p.id)||p.toxic?`<div class="due toxic">⚠ ${t('toxic')}</div>`:''}
+  ${p.added&&S.lang!=='ckb'?`<div class="mut">${t('kuonly')}</div>`:''}
   <button class="btn" data-guide="${p.id}">${t('use')}</button></div>
   <div class="card result" style="${col}">
   ${matched?'':`<div class="mut">${t('common')}</div>`}
@@ -420,7 +421,7 @@ document.addEventListener('click',e=>{
   if(d.scan){if(!busy){if(d.scan==='dis')diagnose();else{ai=null;scan()}}return}
   if(d.pick){ai=null;picked=+d.pick;query='';found=null;ans={};verdict=null;ready=0;found=null;render();document.querySelector('#plist ~ .card.guide').scrollIntoView({block:'start'});return}
   if(d.guide){const p=byId(d.guide);gid=p.id;prefill=info(p)[0];view='garden';adding=true}
-  else if(d.checked){const p=S.plants.find(x=>x.id===d.checked);p.check='';save();ai=null;view='scan';picked=p.guide;query='';ready=0;found=null;askQuiz=true}
+  else if(d.checked){const p=S.plants.find(x=>x.id===d.checked);p.check='';save();ai=null;view='scan';picked=byId(p.guide)?p.guide:0;query='';ready=0;found=null;askQuiz=true}
   else if(d.use){gid=0;prefill=d.use;view='garden';adding=true}
   else if(d.view){view=d.view;adding=false;asking=null}
   else if('add'in d){gid=0;prefill='';view='garden';adding=true}
@@ -445,7 +446,7 @@ document.addEventListener('submit',async e=>{
   f.querySelector('.btn').disabled=true;
   const p={id:Date.now().toString(36),name:f.elements.name.value.trim(),type:0,out:!!f.out.value,every:+f.every.value,last:f.last.value,photo:file?await shrink(file):''};
   p.type=+f.querySelector('[name=type]').value;
-  if(gid){const g=byId(gid),d=new Date();d.setDate(d.getDate()+g.followup_days);p.guide=gid;p.check=ymd(d);gid=0}
+  if(gid&&byId(gid)){const g=byId(gid),d=new Date();d.setDate(d.getDate()+g.followup_days);p.guide=gid;p.check=ymd(d);gid=0}
   S.plants.push(p);save();adding=false;render();
 });
 render();load();
@@ -456,6 +457,13 @@ fetch('plants.json',{cache:'no-store'}).then(r=>r.ok?r.json():0).then(d=>{
   GUIDE.plants=GUIDE.plants.map(base=>{const q=d.plants.find(x=>x&&x.id===base.id);if(!goodPlant(q))return base;
     const extra=(Array.isArray(q.extra)?q.extra:[]).filter(e=>e&&e.title&&e.signs&&e.treatment);
     return {...base,...q,tr:base.tr,photos:Array.isArray(q.photos)?q.photos.filter(v=>typeof v==='string'):[],extra}});
+  // plants added on the website are written in Sorani only
+  for(const q of d.plants){
+    if(!goodPlant(q)||!Number.isInteger(q.id)||byId(q.id))continue;
+    const s=q.scan_symptoms,row=n=>[n,q.issue_ku,s.location,s.visual,s.macro_hint,q.emergency_24h,q.treatment_ku,q.followup_note],other=row(q.name_en||q.name_ku);
+    GUIDE.plants.push({...q,added:true,name_en:String(q.name_en||q.name_ku),name_scientific:String(q.name_scientific||''),followup_days:+q.followup_days||14,
+      photos:Array.isArray(q.photos)?q.photos.filter(v=>typeof v==='string'):[],extra:(Array.isArray(q.extra)?q.extra:[]).filter(e=>e&&e.title&&e.signs&&e.treatment),tr:{ar:other,en:other,kmr:other,bad:row(q.name_ku)}});
+  }
   if(!adding&&(picked||found))render();
 }).catch(()=>{});
 // anonymous visit counter; on only when a GoatCounter code is set in config.js
