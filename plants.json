@@ -1014,7 +1014,9 @@
    "followup_days": 10,
    "followup_note": "دوای ١٠ ڕۆژ سەیر بکە وەرین وەستاوە.",
    "toxic": true,
-   "photos": [],
+   "photos": [
+    "images/p22-my7b78px.jpg"
+   ],
    "extra": [],
    "tr": {
     "en": [
