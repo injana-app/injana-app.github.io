@@ -3,7 +3,7 @@
   "title": "ڕێبەری پشکنینی گوڵی ناوماڵ",
   "version": "2.1",
   "language": "ckb",
-  "total_plants": 17,
+  "total_plants": 29,
   "scan_levels": [
    "وێنەی گشتی (تەواوی گوڵەکە بۆ ناسینەوەی جۆرەکە)",
    "وێنەی نزیک - Macro (گەڵا، پشتی گەڵا، و خاک بۆ ناسینی کێشەکە)"
@@ -745,6 +745,738 @@
     "images/p17-my5n2n2h.jpg"
    ],
    "extra": []
+  },
+  {
+   "id": 18,
+   "name_ku": "بنجامین",
+   "name_en": "Weeping Fig",
+   "name_scientific": "Ficus benjamina",
+   "issue_ku": "وەرینی گەڵاکان بەهۆی گۆڕینی شوێن یان سەرما",
+   "scan_symptoms": {
+    "location": "گەڵاکانی هەموو لقەکان",
+    "visual": "گەڵای سەوز یان زەرد بە ژمارەیەکی زۆر دەکەون",
+    "macro_hint": "خاک و شوێنەکە بپشکنە: تەڕی، بای سارد، کەمی ڕووناکی"
+   },
+   "emergency_24h": "لە بای سارد و سۆپا دووری بخەرەوە و شوێنەکەی مەگۆڕە.",
+   "treatment_ku": "لە شوێنێکی ڕووناک و جێگیر دایبنێ، کاتێک ٢-٣ سانتیمەتری سەرەوەی خاک وشک بوو ئاوی بدە.",
+   "followup_days": 14,
+   "followup_note": "دوای ١٤ ڕۆژ سەیر بکە بزانە وەرینی گەڵا کەم بووەتەوە.",
+   "toxic": true,
+   "photos": [],
+   "extra": [],
+   "tr": {
+    "en": [
+     "Weeping Fig",
+     "Leaf drop from a change of place or from cold",
+     "Leaves on all branches",
+     "Many green or yellow leaves fall",
+     "Check the soil and the spot: wetness, cold draughts, low light",
+     "Move it away from cold draughts and heaters, then stop moving it.",
+     "Keep it in one bright spot and water when the top 2-3 cm of soil is dry.",
+     "Check after 14 days that the leaf drop has slowed."
+    ],
+    "ar": [
+     "فيكس بنجامين",
+     "تساقط الأوراق بسبب تغيير المكان أو البرد",
+     "أوراق جميع الفروع",
+     "تسقط أوراق خضراء أو صفراء بكثرة",
+     "افحص التربة والمكان: الرطوبة وتيار الهواء البارد وقلة الضوء",
+     "أبعدها عن الهواء البارد والمدفأة ولا تغيّر مكانها.",
+     "ضعها في مكان مضيء وثابت واسقها عندما تجف ٢-٣ سم من سطح التربة.",
+     "تأكد بعد ١٤ يوماً من أن تساقط الأوراق قد قلّ."
+    ],
+    "bad": [
+     "بنجامین",
+     "وەریانا بەلگان ژبەر گوهۆڕینا جهی یان سەرمایێ",
+     "بەلگێن هەمی چەقان",
+     "گەلەک بەلگێن کەسک یان زەر دوەرن",
+     "ئاخێ و جهی بپشکنە: تەڕاتی، بایێ سار، کێمیا ڕۆناهیێ",
+     "ژ بایێ سار و سۆبێ دوور بکە و جهێ وێ نەگوهۆڕە.",
+     "ل جهەکێ ڕۆن و نەگوهۆڕ دانە، دەمێ ٢-٣ سم یێن سەرێ ئاخێ هشک بوون ئاڤ بدێ.",
+     "پشتی ١٤ ڕۆژان سەح بکە کا وەریانا بەلگان کێم بوویە."
+    ],
+    "kmr": [
+     "Weeping Fig",
+     "Weşandina pelan ji ber guherandina cih an ji sermayê",
+     "Pelên hemû çiqan",
+     "Gelek pelên kesk an zer diweşin",
+     "Ax û cih kontrol bike: şilî, bayê sar, kêmbûna ronahiyê",
+     "Wê ji bayê sar û sobeyê dûr bixe û cihê wê neguhere.",
+     "Wê li cihekî ronî û neguhêrbar deyne, gava 2-3 cm ji ser axê zuwa bû av bide.",
+     "Piştî 14 rojan binêre ka weşandina pelan kêm bûye."
+    ]
+   }
+  },
+  {
+   "id": 19,
+   "name_ku": "شلفرا",
+   "name_en": "Schefflera",
+   "name_scientific": "Schefflera arboricola",
+   "issue_ku": "زەردبوون و وەرینی گەڵا بەهۆی ئاودانی زیادە",
+   "scan_symptoms": {
+    "location": "گەڵاکانی خوارەوە و خاک",
+    "visual": "گەڵا زەرد دەبن، خاڵی ڕەش دەردەکەوێت و دەکەون",
+    "macro_hint": "خاک تەڕە یان بۆنی ناخۆشی هەیە، ڕەگ قاوەیی و نەرمە"
+   },
+   "emergency_24h": "ئاودان ڕابگرە و دڵنیابە ئاو لە ژێر ئینجانەکە دەڕواتە دەرەوە.",
+   "treatment_ku": "تەنها کاتێک نیوەی سەرەوەی خاک وشک بوو ئاوی بدە، ڕەگی ڕزیو ببڕە و خاکەکە بگۆڕە.",
+   "followup_days": 14,
+   "followup_note": "دوای ١٤ ڕۆژ سەیری گەڵا نوێیەکان بکە.",
+   "toxic": true,
+   "photos": [],
+   "extra": [],
+   "tr": {
+    "en": [
+     "Schefflera",
+     "Yellowing and leaf drop from overwatering",
+     "Lower leaves and the soil",
+     "Leaves turn yellow, get dark spots and fall",
+     "Soil stays wet or smells bad; roots are brown and soft",
+     "Stop watering and make sure water drains out of the pot.",
+     "Water only when the top half of the soil is dry; cut rotten roots and repot.",
+     "Check the new leaves after 14 days."
+    ],
+    "ar": [
+     "شيفليرا",
+     "اصفرار الأوراق وتساقطها بسبب كثرة السقي",
+     "الأوراق السفلى والتربة",
+     "تصفر الأوراق وتظهر بقع داكنة ثم تسقط",
+     "التربة رطبة أو رائحتها كريهة، والجذور بنية ولينة",
+     "أوقف السقي وتأكد من خروج الماء من أسفل الأصيص.",
+     "لا تسقِ إلا عندما يجف النصف العلوي من التربة، وقص الجذور المتعفنة وغيّر التربة.",
+     "افحص الأوراق الجديدة بعد ١٤ يوماً."
+    ],
+    "bad": [
+     "شلفرا",
+     "زەربوون و وەریانا بەلگان ژبەر ئاڤدانا زێدە",
+     "بەلگێن خوارێ و ئاخ",
+     "بەلگ زەر دبن، خالێن ڕەش دیار دبن و دوەرن",
+     "ئاخ تەڕە یان بێهنەکا نەخۆش ژێ دهێت، ڕەه قەهوەیی و نەرمن",
+     "ئاڤدانێ ڕاوەستینە و پشتڕاست بە کو ئاڤ ژ بنێ ئینجانێ دەردکەڤیت.",
+     "تنێ دەمێ نیڤا سەرێ ئاخێ هشک بوو ئاڤ بدێ، ڕەهێن ڕزی ببڕە و ئاخێ بگوهۆڕە.",
+     "پشتی ١٤ ڕۆژان سەحکە بەلگێن نوی."
+    ],
+    "kmr": [
+     "Şeflera",
+     "Zerbûn û weşandina pelan ji ber zêde avdanê",
+     "Pelên jêrîn û ax",
+     "Pel zer dibin, lekeyên reş derdikevin û diweşin",
+     "Ax şil e an bêhneke nexweş jê tê, reh qehweyî û nerm in",
+     "Avdanê rawestîne û piştrast be ku av ji binê saksiyê derdikeve.",
+     "Tenê gava nîvê jorîn ê axê zuwa bû av bide, rehên rizî bibire û axê biguhere.",
+     "Piştî 14 rojan li pelên nû binêre."
+    ]
+   }
+  },
+  {
+   "id": 20,
+   "name_ku": "بۆنسا",
+   "name_en": "Bonsai (Ficus)",
+   "name_scientific": "Ficus retusa",
+   "issue_ku": "وشکبوون و وەرینی گەڵا بەهۆی کەمئاوی",
+   "scan_symptoms": {
+    "location": "گەڵاکان و سەرەوەی خاک",
+    "visual": "گەڵا زەرد و وشک دەبن و دەکەون",
+    "macro_hint": "ئینجانەکە بچووکە و خێرا وشک دەبێت: خاک بە پەنجە بپشکنە"
+   },
+   "emergency_24h": "ئینجانەکە ١٠ خولەک بخەرە ناو ئاو تا خاکەکە تێر دەبێت، پاشان با ئاوی زیادە بڕوات.",
+   "treatment_ku": "هەموو ڕۆژێک خاک بپشکنە و کاتێک ڕووی وشک بوو ئاوی بدە، لە نزیک پەنجەرەیەکی ڕووناک دایبنێ.",
+   "followup_days": 7,
+   "followup_note": "دوای ٧ ڕۆژ سەیر بکە چڵەکان زیندوون.",
+   "toxic": true,
+   "photos": [],
+   "extra": [],
+   "tr": {
+    "en": [
+     "Bonsai (Ficus)",
+     "Drying and leaf drop from lack of water",
+     "Leaves and the soil surface",
+     "Leaves turn yellow and dry and fall",
+     "The small pot dries out fast: feel the soil with a finger",
+     "Stand the pot in water for 10 minutes until the soil is soaked, then let it drain.",
+     "Check the soil daily, water when the surface is dry and keep it near a bright window.",
+     "Check after 7 days that the twigs are still alive."
+    ],
+    "ar": [
+     "بونساي (فيكس)",
+     "جفاف الأوراق وتساقطها بسبب قلة الماء",
+     "الأوراق وسطح التربة",
+     "تصفر الأوراق وتجف وتسقط",
+     "الأصيص صغير ويجف بسرعة: افحص التربة بإصبعك",
+     "ضع الأصيص في الماء ١٠ دقائق حتى تتشبع التربة ثم دعه يصفّي.",
+     "افحص التربة يومياً واسقها عندما يجف سطحها، وضعها قرب نافذة مضيئة.",
+     "تأكد بعد ٧ أيام من أن الأغصان ما زالت حية."
+    ],
+    "bad": [
+     "بونسا (فیکەس)",
+     "هشکبوون و وەریانا بەلگان ژبەر کێمیا ئاڤێ",
+     "بەلگ و سەرێ ئاخێ",
+     "بەلگ زەر و هشک دبن و دوەرن",
+     "ئینجانە بچویکە و زوی هشک دبیت: ب تبلێ ئاخێ بپشکنە",
+     "ئینجانێ ١٠ دەقیقەیان دانە ناڤ ئاڤێ هەتا ئاخ تێر دبیت، پاشی بهێلە ئاڤا زێدە بچیت.",
+     "هەر ڕۆژ ئاخێ بپشکنە و دەمێ سەرێ وێ هشک بوو ئاڤ بدێ، ل نێزیک پەنجەرەکا ڕۆن دانە.",
+     "پشتی ٧ ڕۆژان سەحکە کا چەق ساخن."
+    ],
+    "kmr": [
+     "Bonsai (Ficus)",
+     "Zuwabûn û weşandina pelan ji ber kêmbûna avê",
+     "Pel û ser axê",
+     "Pel zer û zuwa dibin û diweşin",
+     "Saksiya biçûk zû zuwa dibe: bi tiliyê axê kontrol bike",
+     "Saksiyê 10 deqîqeyan têxe nav avê heta ax têr bibe, paşê bila ava zêde biherike.",
+     "Her roj axê kontrol bike û gava ser wê zuwa bû av bide, wê nêzîkî pencereyeke ronî deyne.",
+     "Piştî 7 rojan binêre ka çiqên wê sax in."
+    ]
+   }
+  },
+  {
+   "id": 21,
+   "name_ku": "ئەنسریۆم",
+   "name_en": "Anthurium (Flamingo Flower)",
+   "name_scientific": "Anthurium andraeanum",
+   "issue_ku": "گوڵ نەکردن بەهۆی کەمی ڕووناکی",
+   "scan_symptoms": {
+    "location": "قەد و گوڵەکان",
+    "visual": "گەڵا سەوزە بەڵام گوڵی نوێ دەرناچێت یان گوڵەکان سەوز دەبن",
+    "macro_hint": "ڕووناکی شوێنەکە بپشکنە، لە تاریکی گوڵ ناکات"
+   },
+   "emergency_24h": "بیبە شوێنێکی ڕووناک بەبێ خۆری ڕاستەوخۆ.",
+   "treatment_ku": "خاکێکی سووک و ئاوڕۆ بەکاربهێنە، کاتێک سەرەوەی خاک وشک بوو ئاوی بدە، مانگی جارێک پەینی گوڵی بە ڕێژەی کەم بدە.",
+   "followup_days": 30,
+   "followup_note": "دوای ٣٠ ڕۆژ سەیر بکە خونچەی نوێ دەرکەوتووە.",
+   "toxic": true,
+   "photos": [],
+   "extra": [],
+   "tr": {
+    "en": [
+     "Anthurium",
+     "No flowers because of low light",
+     "Stems and flowers",
+     "Leaves are green but no new flowers come, or blooms turn green",
+     "Check the light: it will not flower in a dark spot",
+     "Move it to a bright place without direct sun.",
+     "Use a light, free-draining soil, water when the top is dry and feed weakly once a month.",
+     "Look for new buds after 30 days."
+    ],
+    "ar": [
+     "أنثوريوم",
+     "عدم الإزهار بسبب قلة الضوء",
+     "السيقان والأزهار",
+     "الأوراق خضراء لكن لا تظهر أزهار جديدة أو تتحول الأزهار إلى الأخضر",
+     "افحص الإضاءة: لا تزهر في مكان معتم",
+     "انقلها إلى مكان مضيء بلا شمس مباشرة.",
+     "استخدم تربة خفيفة جيدة التصريف، واسقها عندما يجف سطحها، وسمّدها بجرعة خفيفة مرة في الشهر.",
+     "ابحث عن براعم جديدة بعد ٣٠ يوماً."
+    ],
+    "bad": [
+     "ئەنسریۆم",
+     "گول نەدان ژبەر کێمیا ڕۆناهیێ",
+     "قورم و گول",
+     "بەلگ کەسکن بەلێ گولێن نوی دەرناکەڤن یان گول کەسک دبن",
+     "ڕۆناهیا جهی بپشکنە، ل جهێ تاری گول نادەت",
+     "ببە جهەکێ ڕۆن بێی ڕۆژا ڕاستەوخۆ.",
+     "ئاخەکا سڤک و ئاڤڕێژ بکار بینە، دەمێ سەرێ ئاخێ هشک بوو ئاڤ بدێ، هەر هەیڤ جارەکێ کێمەک زبل بدێ.",
+     "پشتی ٣٠ ڕۆژان سەحکە کا بشکوژێن نوی دەرکەفتینە."
+    ],
+    "kmr": [
+     "Anthurium",
+     "Negulvedan ji ber kêmbûna ronahiyê",
+     "Qurm û gul",
+     "Pel kesk in lê gulên nû dernakevin an gul kesk dibin",
+     "Ronahiya cih kontrol bike, li cihê tarî gul nade",
+     "Wê bibe cihekî ronî bêyî tava rasterast.",
+     "Axeke sivik û avrêj bi kar bîne, gava ser axê zuwa bû av bide, mehê carekê hinekî gubre bide.",
+     "Piştî 30 rojan binêre ka bişkojên nû derketine."
+    ]
+   }
+  },
+  {
+   "id": 22,
+   "name_ku": "کچە باڵیۆز",
+   "name_en": "Poinsettia",
+   "name_scientific": "Euphorbia pulcherrima",
+   "issue_ku": "وەرینی گەڵا بەهۆی سەرما یان ئاوی زیادە",
+   "scan_symptoms": {
+    "location": "گەڵا و پەڕە سوورەکان",
+    "visual": "گەڵا سیس و زەرد دەبن و دەکەون",
+    "macro_hint": "پلەی گەرمی و تەڕی خاک بپشکنە، سەرمای خوار ١٣ پلە زیانی پێ دەگەیەنێت"
+   },
+   "emergency_24h": "لە بای سارد و پەنجەرەی سارد دووری بخەرەوە و ئاوی کۆبووەوەی ژێر ئینجانە بڕێژە.",
+   "treatment_ku": "لە شوێنێکی ڕووناک و گەرم (١٨-٢٢ پلە) دایبنێ و تەنها کاتێک سەرەوەی خاک وشک بوو ئاوی بدە.",
+   "followup_days": 10,
+   "followup_note": "دوای ١٠ ڕۆژ سەیر بکە وەرین وەستاوە.",
+   "toxic": true,
+   "photos": [],
+   "extra": [],
+   "tr": {
+    "en": [
+     "Poinsettia",
+     "Leaf drop from cold or too much water",
+     "Leaves and red bracts",
+     "Leaves wilt, turn yellow and fall",
+     "Check temperature and soil: below 13°C harms it",
+     "Move it away from cold draughts and windows and empty water under the pot.",
+     "Keep it bright and warm (18-22°C) and water only when the top of the soil is dry.",
+     "Check after 10 days that the drop has stopped."
+    ],
+    "ar": [
+     "بنت القنصل",
+     "تساقط الأوراق بسبب البرد أو كثرة الماء",
+     "الأوراق والقنابات الحمراء",
+     "تذبل الأوراق وتصفر وتسقط",
+     "افحص الحرارة ورطوبة التربة: ما دون ١٣ درجة يضرها",
+     "أبعدها عن تيار الهواء البارد والنوافذ الباردة وأفرغ الماء تحت الأصيص.",
+     "ضعها في مكان مضيء ودافئ (١٨-٢٢ درجة) واسقها فقط عندما يجف سطح التربة.",
+     "تأكد بعد ١٠ أيام من توقف التساقط."
+    ],
+    "bad": [
+     "کچە باڵیۆز",
+     "وەریانا بەلگان ژبەر سەرمایێ یان ئاڤا زێدە",
+     "بەلگ و پەڕێن سۆر",
+     "بەلگ چرمسی و زەر دبن و دوەرن",
+     "گەرماتی و تەڕاتیا ئاخێ بپشکنە، سەرمایا ژێر ١٣ پلەیان زیانێ دگەهینیتێ",
+     "ژ بایێ سار و پەنجەرا سار دوور بکە و ئاڤا بن ئینجانێ برێژە.",
+     "ل جهەکێ ڕۆن و گەرم (١٨-٢٢ پلە) دانە و تنێ دەمێ سەرێ ئاخێ هشک بوو ئاڤ بدێ.",
+     "پشتی ١٠ ڕۆژان سەحکە کا وەریان ڕاوەستایە."
+    ],
+    "kmr": [
+     "Poinsettia",
+     "Weşandina pelan ji ber serma an zêde avê",
+     "Pel û pelên sor",
+     "Pel diçilmisin, zer dibin û diweşin",
+     "Germahî û şiliya axê kontrol bike: bin 13 pileyan zirarê didê",
+     "Wê ji bayê sar û pencereya sar dûr bixe û ava bin saksiyê birijîne.",
+     "Wê li cihekî ronî û germ (18-22 pile) deyne û tenê gava ser axê zuwa bû av bide.",
+     "Piştî 10 rojan binêre ka weşandin rawestiyaye."
+    ]
+   }
+  },
+  {
+   "id": 23,
+   "name_ku": "گوڵە کەوچک (پیپرۆمیا)",
+   "name_en": "Baby Rubber Plant",
+   "name_scientific": "Peperomia obtusifolia",
+   "issue_ku": "ڕزینی قەد و ڕەگ بەهۆی ئاودانی زیادە",
+   "scan_symptoms": {
+    "location": "قەدی خوارەوە و خاک",
+    "visual": "قەد ڕەش و نەرم دەبێت و گەڵا دەکەون",
+    "macro_hint": "خاک بە بەردەوامی تەڕە و بۆنی ڕزین دێت"
+   },
+   "emergency_24h": "ئاودان ڕابگرە و بەشی ڕزیو ببڕە.",
+   "treatment_ku": "خاکی سووک و ئاوڕۆ بەکاربهێنە و تەنها کاتێک نیوەی خاک وشک بوو ئاوی بدە. لقی ساغ دەتوانی دووبارە بچێنیت.",
+   "followup_days": 14,
+   "followup_note": "دوای ١٤ ڕۆژ سەیر بکە ڕزین بڵاو نەبووەتەوە.",
+   "toxic": false,
+   "photos": [],
+   "extra": [],
+   "tr": {
+    "en": [
+     "Baby Rubber Plant",
+     "Stem and root rot from overwatering",
+     "Lower stem and the soil",
+     "Stem turns dark and soft and leaves drop",
+     "Soil is always wet and smells of rot",
+     "Stop watering and cut off the rotten part.",
+     "Use light, free-draining soil and water only when half of the soil is dry. A healthy cutting can be replanted.",
+     "Check after 14 days that the rot has not spread."
+    ],
+    "ar": [
+     "بيبروميا (المطاط الصغير)",
+     "تعفن الساق والجذور بسبب كثرة السقي",
+     "أسفل الساق والتربة",
+     "يسودّ الساق ويلين وتسقط الأوراق",
+     "التربة رطبة دائماً ورائحتها متعفنة",
+     "أوقف السقي وقص الجزء المتعفن.",
+     "استخدم تربة خفيفة جيدة التصريف واسقها فقط عندما يجف نصف التربة. يمكن إعادة زرع عقلة سليمة.",
+     "تأكد بعد ١٤ يوماً من أن التعفن لم ينتشر."
+    ],
+    "bad": [
+     "گولا کەڤچک (پیپرۆمیا)",
+     "ڕزینا قورمی و ڕەهان ژبەر ئاڤدانا زێدە",
+     "بنێ قورمی و ئاخ",
+     "قورم ڕەش و نەرم دبیت و بەلگ دوەرن",
+     "ئاخ هەردەم تەڕە و بێهنا ڕزینێ ژێ دهێت",
+     "ئاڤدانێ ڕاوەستینە و پشکا ڕزی ببڕە.",
+     "ئاخا سڤک و ئاڤڕێژ بکار بینە و تنێ دەمێ نیڤا ئاخێ هشک بوو ئاڤ بدێ. چەقەکێ ساخ دشێی دووبارە بچینی.",
+     "پشتی ١٤ ڕۆژان سەحکە کا ڕزین بەلاڤ نەبوویە."
+    ],
+    "kmr": [
+     "Gula Kevçî (Peperomia)",
+     "Rizîna qurm û rehan ji ber zêde avdanê",
+     "Binê qurm û ax",
+     "Qurm reş û nerm dibe û pel diweşin",
+     "Ax her tim şil e û bêhna riziyê jê tê",
+     "Avdanê rawestîne û beşa rizî bibire.",
+     "Axa sivik û avrêj bi kar bîne û tenê gava nîvê axê zuwa bû av bide. Çiqekî sax dikarî ji nû ve biçînî.",
+     "Piştî 14 rojan binêre ka rizîn belav nebûye."
+    ]
+   }
+  },
+  {
+   "id": 24,
+   "name_ku": "یۆکا (یۆگا)",
+   "name_en": "Yucca",
+   "name_scientific": "Yucca gigantea",
+   "issue_ku": "ڕزینی قەد بەهۆی ئاودانی زیادە",
+   "scan_symptoms": {
+    "location": "بنی قەد و گەڵاکانی خوارەوە",
+    "visual": "قەد نەرم دەبێت و گەڵا زەرد دەبن",
+    "macro_hint": "قەد بە هێواشی دابگرە: ئەگەر نەرمە ڕزیوە"
+   },
+   "emergency_24h": "ئاودان ڕابگرە و ڕەگەکان بپشکنە.",
+   "treatment_ku": "ڕەگی ڕزیو ببڕە و لە خاکی لماوی بیچێنە، کاتێک خاک تا قووڵایی وشک بوو ئاوی بدە، ڕووناکی زۆری دەوێت.",
+   "followup_days": 21,
+   "followup_note": "دوای ٢١ ڕۆژ قەدەکە بپشکنە.",
+   "toxic": true,
+   "photos": [],
+   "extra": [],
+   "tr": {
+    "en": [
+     "Yucca",
+     "Stem rot from overwatering",
+     "Base of the trunk and lower leaves",
+     "The trunk turns soft and leaves yellow",
+     "Press the trunk gently: soft means rot",
+     "Stop watering and check the roots.",
+     "Cut rotten roots, repot in sandy soil, water when it is dry deep down and give plenty of light.",
+     "Check the trunk after 21 days."
+    ],
+    "ar": [
+     "يوكا",
+     "تعفن الساق بسبب كثرة السقي",
+     "قاعدة الساق والأوراق السفلى",
+     "يلين الساق وتصفر الأوراق",
+     "اضغط الساق برفق: الليونة تعني التعفن",
+     "أوقف السقي وافحص الجذور.",
+     "قص الجذور المتعفنة وازرعها في تربة رملية، واسقها عندما تجف التربة في العمق، ووفر لها ضوءاً كثيراً.",
+     "افحص الساق بعد ٢١ يوماً."
+    ],
+    "bad": [
+     "یۆکا",
+     "ڕزینا قورمی ژبەر ئاڤدانا زێدە",
+     "بنێ قورمی و بەلگێن خوارێ",
+     "قورم نەرم دبیت و بەلگ زەر دبن",
+     "هێدی قورمی بگڤێشە: ئەگەر نەرم بیت ڕزییە",
+     "ئاڤدانێ ڕاوەستینە و ڕەهان بپشکنە.",
+     "ڕەهێن ڕزی ببڕە و د ئاخا ب خیز دا بچینە، دەمێ ئاخ هەتا کویراتیێ هشک بوو ئاڤ بدێ، گەلەک ڕۆناهی دڤێت.",
+     "پشتی ٢١ ڕۆژان قورمی بپشکنە."
+    ],
+    "kmr": [
+     "Yucca",
+     "Rizîna qurm ji ber zêde avdanê",
+     "Binê qurm û pelên jêrîn",
+     "Qurm nerm dibe û pel zer dibin",
+     "Hêdî qurm bişidîne: heke nerm be rizî ye",
+     "Avdanê rawestîne û rehan kontrol bike.",
+     "Rehên rizî bibire û di axa bi qûm de biçîne, gava ax heta kûr zuwa bû av bide, gelek ronahî dixwaze.",
+     "Piştî 21 rojan qurm kontrol bike."
+    ]
+   }
+  },
+  {
+   "id": 25,
+   "name_ku": "گوێ فیل",
+   "name_en": "Elephant Ear",
+   "name_scientific": "Alocasia macrorrhizos",
+   "issue_ku": "زەردبوونی گەڵا بەهۆی ئاوی زیادە یان سەرما",
+   "scan_symptoms": {
+    "location": "گەڵا کۆنەکان و خاک",
+    "visual": "گەڵا زەرد دەبن و لاسکەکان شل دەبنەوە",
+    "macro_hint": "خاک و پلەی گەرمی بپشکنە، پشتی گەڵا بۆ جاڵجاڵۆکەی ورد سەیر بکە"
+   },
+   "emergency_24h": "لە سەرما دووری بخەرەوە و ئاوی زیادەی ژێر ئینجانە بڕێژە.",
+   "treatment_ku": "خاک تەڕێکی مامناوەند بهێڵەرەوە نەک لیتە، شێی هەوا زیاد بکە و ڕووناکی ناڕاستەوخۆی زۆری بدەرێ.",
+   "followup_days": 14,
+   "followup_note": "دوای ١٤ ڕۆژ سەیری گەڵای نوێ بکە.",
+   "toxic": true,
+   "photos": [],
+   "extra": [],
+   "tr": {
+    "en": [
+     "Elephant Ear",
+     "Yellow leaves from too much water or cold",
+     "Older leaves and the soil",
+     "Leaves turn yellow and stalks droop",
+     "Check soil and temperature; look under leaves for spider mites",
+     "Move it away from cold and empty extra water under the pot.",
+     "Keep the soil evenly moist but not soggy, raise humidity and give bright indirect light.",
+     "Check for a new leaf after 14 days."
+    ],
+    "ar": [
+     "أذن الفيل",
+     "اصفرار الأوراق بسبب كثرة الماء أو البرد",
+     "الأوراق القديمة والتربة",
+     "تصفر الأوراق وترتخي السيقان",
+     "افحص التربة والحرارة، وانظر تحت الأوراق بحثاً عن العنكبوت الأحمر",
+     "أبعدها عن البرد وأفرغ الماء الزائد تحت الأصيص.",
+     "أبقِ التربة رطبة باعتدال دون أن تغرق، وزد رطوبة الهواء ووفر ضوءاً ساطعاً غير مباشر.",
+     "افحص ظهور ورقة جديدة بعد ١٤ يوماً."
+    ],
+    "bad": [
+     "گوهێ فیلی",
+     "زەربوونا بەلگان ژبەر ئاڤا زێدە یان سەرمایێ",
+     "بەلگێن کەڤن و ئاخ",
+     "بەلگ زەر دبن و چەقێن وان سست دبن",
+     "ئاخێ و گەرماتیێ بپشکنە، پشتا بەلگان بۆ پیرهەڤۆکێن هویر سەحکە",
+     "ژ سەرمایێ دوور بکە و ئاڤا زێدە یا بن ئینجانێ برێژە.",
+     "ئاخێ نیڤ تەڕ بهێلە نە حەری، شێ یا هەوایێ زێدە بکە و ڕۆناهیا نەڕاستەوخۆ یا باش بدێ.",
+     "پشتی ١٤ ڕۆژان سەحکە بەلگێ نوی."
+    ],
+    "kmr": [
+     "Guhê Fîl",
+     "Zerbûna pelan ji ber zêde avê an sermayê",
+     "Pelên kevn û ax",
+     "Pel zer dibin û destikên wan sist dibin",
+     "Ax û germahiyê kontrol bike, bin pelan ji bo pîrikên hûr binêre",
+     "Wê ji sermayê dûr bixe û ava zêde ya bin saksiyê birijîne.",
+     "Axê nermşil bihêle lê ne herî, şiliya hewayê zêde bike û ronahiya nerasterast a baş bidê.",
+     "Piştî 14 rojan li pelê nû binêre."
+    ]
+   }
+  },
+  {
+   "id": 26,
+   "name_ku": "کرۆتۆن",
+   "name_en": "Croton",
+   "name_scientific": "Codiaeum variegatum",
+   "issue_ku": "کاڵبوونەوەی ڕەنگ و وەرینی گەڵا بەهۆی کەمی ڕووناکی",
+   "scan_symptoms": {
+    "location": "گەڵا نوێ و کۆنەکان",
+    "visual": "ڕەنگی گەڵا کاڵ و سەوز دەبێت و گەڵای خوارەوە دەکەوێت",
+    "macro_hint": "ڕووناکی و بای سارد بپشکنە"
+   },
+   "emergency_24h": "بیبە شوێنێکی زۆر ڕووناک و لە بای سارد دووری بخەرەوە.",
+   "treatment_ku": "خۆری نەرمی بەیانیانی بدەرێ، خاک تەڕێکی مامناوەند بهێڵەرەوە و شێی هەوا زیاد بکە.",
+   "followup_days": 21,
+   "followup_note": "دوای ٢١ ڕۆژ ڕەنگی گەڵا نوێیەکان بەراورد بکە.",
+   "toxic": true,
+   "photos": [],
+   "extra": [],
+   "tr": {
+    "en": [
+     "Croton",
+     "Fading colour and leaf drop from low light",
+     "New and old leaves",
+     "Leaf colours fade to green and lower leaves fall",
+     "Check the light and cold draughts",
+     "Move it to a very bright spot away from cold draughts.",
+     "Give gentle morning sun, keep the soil moderately moist and raise humidity.",
+     "Compare the colour of new leaves after 21 days."
+    ],
+    "ar": [
+     "كروتون",
+     "بهتان الألوان وتساقط الأوراق بسبب قلة الضوء",
+     "الأوراق الجديدة والقديمة",
+     "تبهت ألوان الأوراق وتخضرّ وتسقط الأوراق السفلى",
+     "افحص الإضاءة وتيار الهواء البارد",
+     "انقلها إلى مكان مضيء جداً بعيداً عن الهواء البارد.",
+     "عرّضها لشمس الصباح اللطيفة، وأبقِ التربة رطبة باعتدال وزد رطوبة الهواء.",
+     "قارن ألوان الأوراق الجديدة بعد ٢١ يوماً."
+    ],
+    "bad": [
+     "کرۆتۆن",
+     "چوونا ڕەنگی و وەریانا بەلگان ژبەر کێمیا ڕۆناهیێ",
+     "بەلگێن نوی و کەڤن",
+     "ڕەنگێ بەلگان کاڵ و کەسک دبیت و بەلگێن خوارێ دوەرن",
+     "ڕۆناهیێ و بایێ سار بپشکنە",
+     "ببە جهەکێ گەلەک ڕۆن و ژ بایێ سار دوور بکە.",
+     "ڕۆژا نەرم یا سپێدێ بدێ، ئاخێ نیڤ تەڕ بهێلە و شێ یا هەوایێ زێدە بکە.",
+     "پشتی ٢١ ڕۆژان ڕەنگێ بەلگێن نوی بەراورد بکە."
+    ],
+    "kmr": [
+     "Kroton",
+     "Çûna rengê pelan û weşandin ji ber kêmbûna ronahiyê",
+     "Pelên nû û kevn",
+     "Rengê pelan vedimire, kesk dibe û pelên jêrîn diweşin",
+     "Ronahî û bayê sar kontrol bike",
+     "Wê bibe cihekî pir ronî, dûrî bayê sar.",
+     "Tava nerm a sibehê bidê, axê nermşil bihêle û şiliya hewayê zêde bike.",
+     "Piştî 21 rojan rengê pelên nû bide ber hev."
+    ]
+   }
+  },
+  {
+   "id": 27,
+   "name_ku": "باڵندەی بەهەشت",
+   "name_en": "Bird of Paradise",
+   "name_scientific": "Strelitzia reginae",
+   "issue_ku": "گوڵ نەکردن بەهۆی کەمی خۆر",
+   "scan_symptoms": {
+    "location": "قەد و ناوەڕاستی ڕووەکەکە",
+    "visual": "گەڵا گەشە دەکات بەڵام چەند ساڵێک گوڵ ناکات",
+    "macro_hint": "تەمەن و ڕووناکی بپشکنە: ڕووەکی گەنج (خوار ٣-٥ ساڵ) گوڵ ناکات"
+   },
+   "emergency_24h": "بیبە ڕووناکترین شوێن، نزیک پەنجەرەی باشوور.",
+   "treatment_ku": "ڕۆژانە چەند کاتژمێر خۆری بدەرێ، لە بەهار و هاویندا مانگی دوو جار پەینی بدە و ئینجانە زوو مەگۆڕە.",
+   "followup_days": 30,
+   "followup_note": "لە وەرزی گەشەدا مانگانە سەیری بکە.",
+   "toxic": true,
+   "photos": [],
+   "extra": [],
+   "tr": {
+    "en": [
+     "Bird of Paradise",
+     "No flowers because of too little sun",
+     "Stems and the centre of the plant",
+     "Leaves grow but no flowers for years",
+     "Check age and light: plants under 3-5 years rarely flower",
+     "Move it to the brightest spot, near a south window.",
+     "Give several hours of sun daily, feed twice a month in spring and summer and do not repot too often.",
+     "Check monthly during the growing season."
+    ],
+    "ar": [
+     "عصفور الجنة",
+     "عدم الإزهار بسبب قلة الشمس",
+     "السيقان ووسط النبات",
+     "تنمو الأوراق لكن لا تزهر لسنوات",
+     "افحص العمر والإضاءة: النبات الأصغر من ٣-٥ سنوات نادراً ما يزهر",
+     "انقله إلى أكثر الأماكن إضاءة قرب نافذة جنوبية.",
+     "وفر له عدة ساعات من الشمس يومياً، وسمّده مرتين في الشهر ربيعاً وصيفاً، ولا تغيّر الأصيص كثيراً.",
+     "راقبه شهرياً خلال موسم النمو."
+    ],
+    "bad": [
+     "تەیرێ بەحەشتێ",
+     "گول نەدان ژبەر کێمیا ڕۆژێ",
+     "قورم و ناڤەڕاستا ڕووەکی",
+     "بەلگ مەزن دبن بەلێ چەند سالان گول نادەت",
+     "ژیێ وی و ڕۆناهیێ بپشکنە: ڕووەکێ ژێر ٣-٥ سالان کێم گول ددەت",
+     "ببە ڕۆنترین جه، نێزیک پەنجەرەکا باشوور.",
+     "ڕۆژانە چەند دەمژمێران ڕۆژ بدێ، د بهار و هاڤینێ دا هەیڤێ دوو جاران زبل بدێ و زوی زوی ئینجانێ نەگوهۆڕە.",
+     "د وەرزێ مەزنبوونێ دا هەر هەیڤ سەحکێ."
+    ],
+    "kmr": [
+     "Teyrê Bihuştê",
+     "Negulvedan ji ber kêmbûna tavê",
+     "Qurm û nîveka riwekê",
+     "Pel mezin dibin lê bi salan gul nade",
+     "Temen û ronahiyê kontrol bike: riwekên bin 3-5 salan kêm gul didin",
+     "Wê bibe cihê herî ronî, nêzîkî pencereya başûr.",
+     "Rojane çend saetan tavê bidê, di bihar û havînê de mehê du caran gubre bide û pir caran saksiyê neguhere.",
+     "Di demsala mezinbûnê de her meh lê binêre."
+    ]
+   }
+  },
+  {
+   "id": 28,
+   "name_ku": "ناز ناز",
+   "name_en": "Moss Rose",
+   "name_scientific": "Portulaca grandiflora",
+   "issue_ku": "گوڵ نەکردنەوە بەهۆی کەمی خۆر",
+   "scan_symptoms": {
+    "location": "گوڵ و لقەکان",
+    "visual": "لقەکان درێژ و لاواز دەبن و گوڵەکان ناکرێنەوە",
+    "macro_hint": "ڕۆژانە لانیکەم ٦ کاتژمێر خۆری دەوێت"
+   },
+   "emergency_24h": "بیبە دەرەوە یان شوێنێک کە خۆری ڕاستەوخۆی هەبێت.",
+   "treatment_ku": "خاکی لماوی بەکاربهێنە، تەنها کاتێک خاک وشک بوو ئاوی بدە و گوڵە وشکەکان لێبکەرەوە.",
+   "followup_days": 14,
+   "followup_note": "دوای ١٤ ڕۆژ سەیر بکە خونچەی نوێ دەرکەوتووە.",
+   "toxic": true,
+   "photos": [],
+   "extra": [],
+   "tr": {
+    "en": [
+     "Moss Rose (Portulaca)",
+     "Flowers stay closed because of too little sun",
+     "Flowers and branches",
+     "Stems grow long and weak and blooms do not open",
+     "It needs at least 6 hours of sun a day",
+     "Move it outdoors or to a spot with direct sun.",
+     "Use sandy soil, water only when dry and remove faded flowers.",
+     "Look for new buds after 14 days."
+    ],
+    "ar": [
+     "بورتولاكا (زهرة الصباح)",
+     "عدم تفتح الأزهار بسبب قلة الشمس",
+     "الأزهار والأغصان",
+     "تطول الأغصان وتضعف ولا تتفتح الأزهار",
+     "تحتاج إلى ٦ ساعات شمس على الأقل يومياً",
+     "انقلها إلى الخارج أو إلى مكان فيه شمس مباشرة.",
+     "استخدم تربة رملية، ولا تسقِ إلا عند الجفاف، وأزل الأزهار الذابلة.",
+     "ابحث عن براعم جديدة بعد ١٤ يوماً."
+    ],
+    "bad": [
+     "ناز ناز",
+     "گول ڤەنەبوون ژبەر کێمیا ڕۆژێ",
+     "گول و چەق",
+     "چەق درێژ و لاواز دبن و گول ڤەنابن",
+     "ڕۆژانە کێمتر نە ٦ دەمژمێر ڕۆژ دڤێت",
+     "ببە ژدەرڤە یان جهەکێ کو ڕۆژا ڕاستەوخۆ لێ بدەت.",
+     "ئاخا ب خیز بکار بینە، تنێ دەمێ ئاخ هشک بوو ئاڤ بدێ و گولێن هشکبووی ژێڤەکە.",
+     "پشتی ١٤ ڕۆژان سەحکە کا بشکوژێن نوی دەرکەفتینە."
+    ],
+    "kmr": [
+     "Naz Naz (Portulaca)",
+     "Venebûna gulan ji ber kêmbûna tavê",
+     "Gul û çiq",
+     "Çiq dirêj û lawaz dibin û gul venabin",
+     "Rojane herî kêm 6 saet tav dixwaze",
+     "Wê bibe derve an cihekî ku tava rasterast lê bide.",
+     "Axa bi qûm bi kar bîne, tenê gava zuwa bû av bide û gulên çilmisî jê bike.",
+     "Piştî 14 rojan binêre ka bişkojên nû derketine."
+    ]
+   }
+  },
+  {
+   "id": 29,
+   "name_ku": "داودی",
+   "name_en": "Chrysanthemum",
+   "name_scientific": "Chrysanthemum morifolium",
+   "issue_ku": "ئۆیدیۆم (کەڕووی سپی)",
+   "scan_symptoms": {
+    "location": "ڕووی گەڵاکان",
+    "visual": "پەڵەی سپی وەک ئارد لەسەر گەڵا",
+    "macro_hint": "بە پەنجە پەڵەکە بسڕە: کەڕووی سپی وەک تۆز دەردەکەوێت"
+   },
+   "emergency_24h": "گەڵا تووشبووەکان ببڕە و لە ڕووەکی تری دوور بخەرەوە.",
+   "treatment_ku": "هەوای باشی بدەرێ، ئاو لەسەر گەڵا مەڕێژە و ئەگەر بەردەوام بوو دەرمانی دژە کەڕوو بەپێی ڕێنمایی سەر پاکەتەکە بەکاربهێنە.",
+   "followup_days": 10,
+   "followup_note": "دوای ١٠ ڕۆژ گەڵا نوێیەکان بپشکنە.",
+   "toxic": true,
+   "photos": [],
+   "extra": [],
+   "tr": {
+    "en": [
+     "Chrysanthemum",
+     "Powdery mildew",
+     "Upper side of the leaves",
+     "White flour-like patches on the leaves",
+     "Wipe a patch with a finger: mildew comes off like dust",
+     "Cut off affected leaves and keep it away from other plants.",
+     "Give good air flow, keep water off the leaves and, if it goes on, use a fungicide as its label says.",
+     "Check the new leaves after 10 days."
+    ],
+    "ar": [
+     "أقحوان (داودي)",
+     "البياض الدقيقي",
+     "السطح العلوي للأوراق",
+     "بقع بيضاء كالطحين على الأوراق",
+     "امسح البقعة بإصبعك: يظهر الفطر كالغبار",
+     "قص الأوراق المصابة وأبعد النبتة عن النباتات الأخرى.",
+     "وفر تهوية جيدة ولا ترش الماء على الأوراق، وإذا استمر فاستخدم مبيداً فطرياً حسب التعليمات على العبوة.",
+     "افحص الأوراق الجديدة بعد ١٠ أيام."
+    ],
+    "bad": [
+     "داودی",
+     "کەڕووێ سپی (ئۆیدیۆم)",
+     "ڕوویێ سەری یێ بەلگان",
+     "پەلەیێن سپی وەک ئاری ل سەر بەلگان",
+     "ب تبلێ پەلەیێ پاقژ بکە: کەڕوو وەک تۆزێ دەردکەڤیت",
+     "بەلگێن نەخۆش ببڕە و ژ ڕووەکێن دی دوور بکە.",
+     "هەوایەکێ باش بدێ، ئاڤێ ل سەر بەلگان نەرێژە و ئەگەر بەردەوام بوو دەرمانێ دژی کەڕووێ ل دویڤ نڤیسینا سەر پاکێتێ بکار بینە.",
+     "پشتی ١٠ ڕۆژان بەلگێن نوی بپشکنە."
+    ],
+    "kmr": [
+     "Dawidî (Krîzantem)",
+     "Kufika spî",
+     "Rûyê jorîn ê pelan",
+     "Lekeyên spî yên mîna ard li ser pelan",
+     "Bi tiliyê lekeyê paqij bike: kufik mîna tozê derdikeve",
+     "Pelên nexweş bibire û wê ji riwekên din dûr bixe.",
+     "Hewayeke baş bidê, avê nerijîne ser pelan û heke dewam kir dermanê dijî kufikê li gorî nivîsa ser paketê bi kar bîne.",
+     "Piştî 10 rojan pelên nû kontrol bike."
+    ]
+   }
   }
  ],
  "checklist_tr": {
