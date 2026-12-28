@@ -1077,7 +1077,9 @@
    "followup_days": 14,
    "followup_note": "دوای ١٤ ڕۆژ سەیر بکە ڕزین بڵاو نەبووەتەوە.",
    "toxic": false,
-   "photos": [],
+   "photos": [
+    "images/p23-my7b9ndg.jpg"
+   ],
    "extra": [],
    "tr": {
     "en": [
