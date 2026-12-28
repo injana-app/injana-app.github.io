@@ -888,7 +888,9 @@
    "followup_days": 7,
    "followup_note": "دوای ٧ ڕۆژ سەیر بکە چڵەکان زیندوون.",
    "toxic": true,
-   "photos": [],
+   "photos": [
+    "images/p20-my7b2yd5.jpg"
+   ],
    "extra": [],
    "tr": {
     "en": [
