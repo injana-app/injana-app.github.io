@@ -3,7 +3,7 @@
   "title": "ڕێبەری پشکنینی گوڵی ناوماڵ",
   "version": "2.1",
   "language": "ckb",
-  "total_plants": 29,
+  "total_plants": 31,
   "scan_levels": [
    "وێنەی گشتی (تەواوی گوڵەکە بۆ ناسینەوەی جۆرەکە)",
    "وێنەی نزیک - Macro (گەڵا، پشتی گەڵا، و خاک بۆ ناسینی کێشەکە)"
@@ -1475,6 +1475,128 @@
      "Pelên nexweş bibire û wê ji riwekên din dûr bixe.",
      "Hewayeke baş bidê, avê nerijîne ser pelan û heke dewam kir dermanê dijî kufikê li gorî nivîsa ser paketê bi kar bîne.",
      "Piştî 10 rojan pelên nû kontrol bike."
+    ]
+   }
+  },
+  {
+   "id": 30,
+   "name_ku": "گوڵە خوێن (کۆلیۆس)",
+   "name_en": "Coleus",
+   "name_scientific": "Coleus scutellarioides",
+   "issue_ku": "کاڵبوونەوەی ڕەنگ و درێژبوونی لق بەهۆی کەمی ڕووناکی",
+   "scan_symptoms": {
+    "location": "لق و گەڵا نوێیەکان",
+    "visual": "ڕەنگی گەڵا کاڵ دەبێت و لقەکان درێژ و لاواز دەبن",
+    "macro_hint": "بۆشایی نێوان گەڵاکان و ڕووناکی شوێنەکە بپشکنە"
+   },
+   "emergency_24h": "بیبە شوێنێکی ڕووناک بەبێ خۆری توندی نیوەڕۆ.",
+   "treatment_ku": "سەری لقەکان لێبکەرەوە تا پڕتر بێت، خاک تەڕێکی مامناوەند بهێڵەرەوە و خونچەی گوڵ لاببە.",
+   "followup_days": 14,
+   "followup_note": "دوای ١٤ ڕۆژ سەیری ڕەنگی گەڵا نوێیەکان بکە.",
+   "toxic": true,
+   "photos": [],
+   "extra": [],
+   "tr": {
+    "en": [
+     "Coleus",
+     "Faded colour and leggy stems from low light",
+     "Stems and new leaves",
+     "Leaf colours fade and stems grow long and weak",
+     "Check the gaps between leaves and the light in the spot",
+     "Move it to a bright place without harsh midday sun.",
+     "Pinch the tips to make it bushy, keep the soil moderately moist and remove flower buds.",
+     "Check the colour of new leaves after 14 days."
+    ],
+    "ar": [
+     "كوليوس",
+     "بهتان الألوان واستطالة الأغصان بسبب قلة الضوء",
+     "الأغصان والأوراق الجديدة",
+     "تبهت ألوان الأوراق وتطول الأغصان وتضعف",
+     "افحص المسافات بين الأوراق وإضاءة المكان",
+     "انقلها إلى مكان مضيء بعيداً عن شمس الظهيرة القوية.",
+     "اقرص أطراف الأغصان لتصبح كثيفة، وأبقِ التربة رطبة باعتدال وأزل براعم الأزهار.",
+     "افحص ألوان الأوراق الجديدة بعد ١٤ يوماً."
+    ],
+    "bad": [
+     "گولا خوینێ (کۆلیۆس)",
+     "چوونا ڕەنگی و درێژبوونا چەقان ژبەر کێمیا ڕۆناهیێ",
+     "چەق و بەلگێن نوی",
+     "ڕەنگێ بەلگان کاڵ دبیت و چەق درێژ و لاواز دبن",
+     "ناڤبەرا بەلگان و ڕۆناهیا جهی بپشکنە",
+     "ببە جهەکێ ڕۆن بێی ڕۆژا دژوار یا نیڤرۆ.",
+     "سەرێ چەقان ژێڤەکە دا تژیتر ببیت، ئاخێ نیڤ تەڕ بهێلە و بشکوژێن گولێ ڕاکە.",
+     "پشتی ١٤ ڕۆژان سەحکە ڕەنگێ بەلگێن نوی."
+    ],
+    "kmr": [
+     "Gula Xwînê (Coleus)",
+     "Vemirîna reng û dirêjbûna çiqan ji ber kêmbûna ronahiyê",
+     "Çiq û pelên nû",
+     "Rengê pelan vedimire û çiq dirêj û lawaz dibin",
+     "Navbera pelan û ronahiya cih kontrol bike",
+     "Wê bibe cihekî ronî bêyî tava tûj a nîvro.",
+     "Serê çiqan jê bike da ku tijîtir bibe, axê nermşil bihêle û bişkojên gulan rake.",
+     "Piştî 14 rojan li rengê pelên nû binêre."
+    ]
+   }
+  },
+  {
+   "id": 31,
+   "name_ku": "گوڵە سارا",
+   "name_en": "Baby Sun Rose",
+   "name_scientific": "Aptenia cordifolia",
+   "issue_ku": "ڕزینی قەد و ڕەگ بەهۆی ئاودانی زیادە",
+   "scan_symptoms": {
+    "location": "بنی لقەکان و خاک",
+    "visual": "لقەکان نەرم و ڕەش دەبن و گەڵا زەرد دەبن",
+    "macro_hint": "خاک بە بەردەوامی تەڕە و ئینجانەکە ئاوی لێ ناڕوات"
+   },
+   "emergency_24h": "ئاودان ڕابگرە و لقە ڕزیوەکان ببڕە.",
+   "treatment_ku": "خاکی لماوی و ئینجانەی کوندار بەکاربهێنە، تەنها کاتێک خاک وشک بوو ئاوی بدە و خۆری باشی بدەرێ.",
+   "followup_days": 14,
+   "followup_note": "دوای ١٤ ڕۆژ سەیر بکە ڕزین بڵاو نەبووەتەوە.",
+   "toxic": true,
+   "photos": [],
+   "extra": [],
+   "tr": {
+    "en": [
+     "Baby Sun Rose",
+     "Stem and root rot from overwatering",
+     "Base of the stems and the soil",
+     "Stems turn soft and dark and leaves yellow",
+     "Soil is always wet and the pot does not drain",
+     "Stop watering and cut off rotten stems.",
+     "Use sandy soil and a pot with holes, water only when dry and give good sun.",
+     "Check after 14 days that the rot has not spread."
+    ],
+    "ar": [
+     "أبتينيا (وردة الشمس الصغيرة)",
+     "تعفن الساق والجذور بسبب كثرة السقي",
+     "قاعدة الأغصان والتربة",
+     "تلين الأغصان وتسودّ وتصفر الأوراق",
+     "التربة رطبة دائماً والأصيص لا يصرّف الماء",
+     "أوقف السقي وقص الأغصان المتعفنة.",
+     "استخدم تربة رملية وأصيصاً مثقوباً، واسقها فقط عند الجفاف، ووفر لها شمساً جيدة.",
+     "تأكد بعد ١٤ يوماً من أن التعفن لم ينتشر."
+    ],
+    "bad": [
+     "گولا سارا",
+     "ڕزینا قورمی و ڕەهان ژبەر ئاڤدانا زێدە",
+     "بنێ چەقان و ئاخ",
+     "چەق نەرم و ڕەش دبن و بەلگ زەر دبن",
+     "ئاخ هەردەم تەڕە و ئاڤ ژ ئینجانێ دەرناکەڤیت",
+     "ئاڤدانێ ڕاوەستینە و چەقێن ڕزی ببڕە.",
+     "ئاخا ب خیز و ئینجانەیا کونکری بکار بینە، تنێ دەمێ ئاخ هشک بوو ئاڤ بدێ و ڕۆژەکا باش بدێ.",
+     "پشتی ١٤ ڕۆژان سەحکە کا ڕزین بەلاڤ نەبوویە."
+    ],
+    "kmr": [
+     "Gula Sara",
+     "Rizîna qurm û rehan ji ber zêde avdanê",
+     "Binê çiqan û ax",
+     "Çiq nerm û reş dibin û pel zer dibin",
+     "Ax her tim şil e û av ji saksiyê dernakeve",
+     "Avdanê rawestîne û çiqên rizî bibire.",
+     "Axa bi qûm û saksiya qulkirî bi kar bîne, tenê gava zuwa bû av bide û taveke baş bidê.",
+     "Piştî 14 rojan binêre ka rizîn belav nebûye."
     ]
    }
   }

@@ -187,7 +187,7 @@ function guideCard(id,focus,matched){
   <div><b>${t('follow')}</b><div class="mut">${t('recheckin').replace('{n}',num(p.followup_days))}</div><div>${esc(x[7])}</div></div>
   ${part(t('where'),x[2])}${part(t('signs'),x[3])}${part(t('closeup'),x[4])}${photos(p.photos)}`;
   let h=`<div class="card guide" style="${col}">
-  <div><h2 style="margin:0">${esc(x[0])}</h2><div class="mut" dir="ltr">${esc(p.name_en)} · ${esc(p.name_scientific)}</div></div>
+  <div><h2 style="margin:0">${esc(x[0])}</h2><div class="mut" dir="auto">${esc(bothNames(p,x[0],p.name_scientific))}</div></div>
   ${TOXIC.includes(p.id)||p.toxic?`<div class="due toxic">⚠ ${t('toxic')}</div>`:''}
   ${p.untranslated&&S.lang!=='ckb'?`<div class="mut">${t('kuonly')}</div>`:''}
   <button class="btn" data-guide="${p.id}">${t('use')}</button></div>
@@ -238,11 +238,13 @@ function resultCards(){
 }
 const norm=v=>String(v).toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\s]+/g,' ').trim();
 const hay=p=>norm([p.name_ku,p.name_en,p.name_scientific,p.issue_ku,p.tr.ar[0],p.tr.ar[1],p.tr.en[1],p.tr.bad[0],p.tr.bad[1],p.tr.kmr[0],p.tr.kmr[1],...(p.extra||[]).map(e=>e.title)].join(' | '));
+// every plant is shown with its Kurdish and English names, whatever the language
+const bothNames=(p,title,sci)=>[...new Set([p.name_ku,p.name_en,sci])].filter(v=>v&&v!==title).join(' · ');
 function plantList(){
   const q=norm(query);if(!q&&picked)return '';
   const hits=GUIDE.plants.filter(p=>hay(p).includes(q));
   if(!hits.length)return `<div class="card mut">${t('none2')}</div>`;
-  return hits.map(p=>{const x=info(p);return `<button data-pick="${p.id}" style="display:flex;flex-direction:column;align-items:flex-start;text-align:start;flex:none"><b>${esc(x[0])}${S.lang==='en'?'':` <span class="mut">(${esc(p.name_en)})</span>`}</b><span class="mut">${esc(x[1])}</span></button>`}).join('');
+  return hits.map(p=>{const x=info(p);return `<button data-pick="${p.id}" style="display:flex;flex-direction:column;align-items:flex-start;text-align:start;flex:none"><b>${esc(x[0])}${bothNames(p,x[0])?` <span class="mut">(${esc(bothNames(p,x[0]))})</span>`:''}</b><span class="mut">${esc(x[1])}</span></button>`}).join('');
 }
 const picker=()=>`<label>${t('choose')}<input id="q" type="search" autocomplete="off" placeholder="${t('search')}" value="${esc(query)}"></label><div id="plist" style="display:flex;flex-direction:column;gap:6px;max-height:320px;overflow:auto">${plantList()}</div>`+(picked?guideCard(picked):'');
 // Symptom questions: works without the photo service
