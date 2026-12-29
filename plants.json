@@ -2187,7 +2187,9 @@
    "followup_days": 30,
    "followup_note": "لە وەرزی گەشەدا مانگانە سەیری بکە.",
    "toxic": true,
-   "photos": [],
+   "photos": [
+    "images/p27-my8ltrdr.jpg"
+   ],
    "extra": [],
    "tr": {
     "en": [
