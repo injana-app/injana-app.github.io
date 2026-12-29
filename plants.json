@@ -2379,7 +2379,9 @@
    "followup_days": 10,
    "followup_note": "دوای ١٠ ڕۆژ گەڵا نوێیەکان بپشکنە.",
    "toxic": true,
-   "photos": [],
+   "photos": [
+    "images/p29-my8lv7vd.jpg"
+   ],
    "extra": [],
    "tr": {
     "en": [
