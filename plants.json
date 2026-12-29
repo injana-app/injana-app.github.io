@@ -2091,7 +2091,9 @@
    "followup_days": 21,
    "followup_note": "دوای ٢١ ڕۆژ ڕەنگی گەڵا نوێیەکان بەراورد بکە.",
    "toxic": true,
-   "photos": [],
+   "photos": [
+    "images/p26-my8ltdfh.jpg"
+   ],
    "extra": [],
    "tr": {
     "en": [
