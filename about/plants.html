@@ -75,7 +75,8 @@ function draw(){
     document.title=p.name_ku+' — ئینجانە';scrollTo(0,0);return;
   }
   const i=el('input'),g=el('div','grid');i.type='search';i.placeholder='گەڕان بە ناوی گوڵ یان کێشە';i.value=q;i.oninput=()=>{q=i.value;list(g)};
-  list(g);m.replaceChildren(el('h1','','📖 ڕێبەری گوڵەکان'),i,g);document.title='ڕێبەری گوڵەکان — ئینجانە';
+  const gen=(P.general||[]).map(x=>{const d=el('details','box'),s=el('summary','',x.title);s.style.cssText='cursor:pointer;font-weight:800';d.append(s);part(d,'نیشانەکان',x.signs);part(d,'لە ٢٤ کاتژمێری یەکەمدا',x.urgent);part(d,'چارەسەر',x.treatment);return d});
+  list(g);m.replaceChildren(el('h1','','📖 ڕێبەری گوڵەکان'),i,g,...(gen.length?[el('h2','','کێشە گشتییەکانی هەموو گوڵێک'),...gen]:[]));document.title='ڕێبەری گوڵەکان — ئینجانە';
 }
 addEventListener('hashchange',draw);
 fetch('../plants.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{P=d;draw()}).catch(()=>{document.getElementById('main').textContent='داتاکە نەهێنرا. ئینتەرنێتەکەت بپشکنە.'});

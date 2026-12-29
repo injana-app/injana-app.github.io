@@ -2673,5 +2673,238 @@
    "Overall photo (the whole plant, to identify it)",
    "Close-up (leaf, underside and soil, to find the problem)"
   ]
- }
+ },
+ "general": [
+  {
+   "id": "yellow",
+   "title": "گەڵای زەرد بەبێ مێروو و کەڕوو",
+   "signs": "گەڵایەک یان چەند گەڵایەک زەرد بوون، بەبێ مێروو، کەڕوو یان پەڵە",
+   "urgent": "",
+   "treatment": "خاکەکە بە پەنجە بپشکنە. تەڕە: ئاو مەدە تا ٢-٣ سم ی سەرەوە وشک دەبێت و دڵنیابە ئاو دەڕواتە دەرەوە. زۆر وشکە: باش ئاوی بدە. تەنها یەک دوو گەڵای کۆنی خوارەوەیە: پیربوونی ئاساییە، لێیبکەرەوە. ڕووناکی کەم و سەرماش بپشکنە.",
+   "tr": {
+    "en": [
+     "Yellow leaves with no pests or mould",
+     "One or a few leaves turned yellow, with no insects, mould or spots",
+     "",
+     "Feel the soil. Wet: stop watering until the top 2-3 cm is dry and check the pot drains. Very dry: water thoroughly. Only one or two old lower leaves: normal ageing, remove them. Also check for low light and cold."
+    ],
+    "ar": [
+     "أوراق صفراء بلا حشرات ولا فطريات",
+     "ورقة أو عدة أوراق اصفرّت دون حشرات أو فطريات أو بقع",
+     "",
+     "افحص التربة بإصبعك. إذا كانت رطبة: أوقف السقي حتى يجف أعلى ٢-٣ سم وتأكد من تصريف الأصيص. إذا كانت جافة جداً: اسقها جيداً. إذا كانت ورقة أو ورقتان قديمتان في الأسفل فقط: فهو تقدم طبيعي في العمر، أزلهما. وتأكد أيضاً من قلة الضوء والبرد."
+    ],
+    "bad": [
+     "بەلگێن زەر بێی مێروو و کەڕوو",
+     "بەلگەک یان چەند بەلگ زەر بوونە، بێی مێروو، کەڕوو یان پەلە",
+     "",
+     "ب تبلێ ئاخێ بپشکنە. تەڕە: ئاڤ نەدێ هەتا ٢-٣ سم یێن سەرێ هشک دبن و پشتڕاست بە ئاڤ دەردکەڤیت. گەلەک هشکە: باش ئاڤ بدێ. تنێ ئێک دوو بەلگێن کەڤن یێن خوارێ نە: پیربوونەکا ئاساییە، ژێڤەکە. کێمیا ڕۆناهیێ و سەرمایێ ژی بپشکنە."
+    ],
+    "kmr": [
+     "Pelên zer bêyî kêzik û kufik",
+     "Pelek an çend pel zer bûne, bêyî kêzik, kufik an leke",
+     "",
+     "Bi tiliyê axê kontrol bike. Şil e: av nede heta 2-3 cm ji jorê zuwa bibe û binêre ka av derdikeve. Pir zuwa ye: baş av bide. Tenê yek du pelên kevn ên jêrîn in: pîrbûneke asayî ye, wan jê bike. Kêmbûna ronahiyê û sermayê jî kontrol bike."
+    ]
+   }
+  },
+  {
+   "id": "brown",
+   "title": "سەر و لێواری گەڵا قاوەیی و وشک",
+   "signs": "سەر یان لێواری گەڵاکان قاوەیی، وشک و ترد بوون",
+   "urgent": "",
+   "treatment": "ئاودان ڕێکبخە تا خاک بە تەواوی وشک نەبێت، لە سۆپا و سپلیت دووری بخەرەوە و شێی هەوا زیاد بکە. بەشە وشکەکە ببڕە. ئەگەر پەین زۆر دراوە، خاکەکە بە ئاو بشۆ.",
+   "tr": {
+    "en": [
+     "Brown, dry leaf tips and edges",
+     "Tips or edges of the leaves are brown, dry and crisp",
+     "",
+     "Water regularly so the soil never dries out completely, keep away from heaters and air conditioners and raise humidity. Trim the dry parts. If it was fed heavily, flush the soil with water."
+    ],
+    "ar": [
+     "أطراف وحواف الأوراق بنية وجافة",
+     "أطراف الأوراق أو حوافها بنية وجافة وهشة",
+     "",
+     "نظّم السقي حتى لا تجف التربة تماماً، وأبعدها عن المدفأة والمكيّف وزد رطوبة الهواء. قص الأجزاء الجافة. إذا كان السماد كثيراً فاغسل التربة بالماء."
+    ],
+    "bad": [
+     "سەر و لێڤێن بەلگان قەهوەیی و هشک",
+     "سەر یان لێڤێن بەلگان قەهوەیی، هشک و ترد بوونە",
+     "",
+     "ئاڤدانێ ڕێکبێخە دا ئاخ ب تەمامی هشک نەبیت، ژ سۆبە و سپلیتێ دوور بکە و شێ یا هەوایێ زێدە بکە. پارچێن هشک ببڕە. ئەگەر زبل گەلەک هاتبیتە دان، ئاخێ ب ئاڤێ بشۆ."
+    ],
+    "kmr": [
+     "Serik û qiraxên pelan qehweyî û zuwa",
+     "Serik an qiraxên pelan qehweyî, zuwa û hişk bûne",
+     "",
+     "Bi rêkûpêk av bide da ax bi temamî zuwa nebe, ji sobe û klîmayê dûr bixe û şiliya hewayê zêde bike. Beşên zuwa jê bike. Heke gubre pir hatibe dayîn, axê bi avê bişo."
+    ]
+   }
+  },
+  {
+   "id": "wilt",
+   "title": "سیسبوون و شۆڕبوونەوە",
+   "signs": "گەڵا و لاسکەکان شل و شۆڕ بوونەتەوە",
+   "urgent": "ئەگەر خاک وشکە ئینجانەکە ٢٠ خولەک لە ناو ئاو دابنێ، ئەگەر تەڕە ئاو ڕابگرە.",
+   "treatment": "لە خۆری توند و گەرمای زۆر دووری بخەرەوە. ئەگەر خاک تەڕە و هێشتا سیسە، ڕەگەکان بپشکنە و ڕەگی ڕزیو ببڕە.",
+   "tr": {
+    "en": [
+     "Wilting and drooping",
+     "Leaves and stems hang limp",
+     "If the soil is dry stand the pot in water for 20 minutes; if wet, stop watering.",
+     "Keep away from harsh sun and heat. If the soil is wet and it still droops, check the roots and cut off rotten ones."
+    ],
+    "ar": [
+     "الذبول وتدلي الأوراق",
+     "الأوراق والسيقان مرتخية ومتدلية",
+     "إذا كانت التربة جافة فضع الأصيص في الماء ٢٠ دقيقة، وإذا كانت رطبة فأوقف السقي.",
+     "أبعدها عن الشمس القوية والحر الشديد. إذا بقيت ذابلة والتربة رطبة فافحص الجذور وقص المتعفن."
+    ],
+    "bad": [
+     "چرمسین و شۆڕبوون",
+     "بەلگ و قورم سست و شۆڕ بوونە",
+     "ئەگەر ئاخ هشکە ئینجانێ ٢٠ دەقیقەیان دانە ناڤ ئاڤێ، ئەگەر تەڕە ئاڤدانێ ڕاوەستینە.",
+     "ژ ڕۆژا دژوار و گەرمێ دوور بکە. ئەگەر ئاخ تەڕە و هێشتا چرمسییە، ڕەهان بپشکنە و یێن ڕزی ببڕە."
+    ],
+    "kmr": [
+     "Çilmisîn û daketin",
+     "Pel û qurm sist bûne û daketine",
+     "Heke ax zuwa be saksiyê 20 deqîqeyan têxe nav avê; heke şil be avdanê rawestîne.",
+     "Ji tava tûj û germahiyê dûr bixe. Heke ax şil be û hîn çilmisî be, rehan kontrol bike û yên rizî bibire."
+    ]
+   }
+  },
+  {
+   "id": "light",
+   "title": "کەمی ڕووناکی",
+   "signs": "لقەکان درێژ و لاواز، گەڵای نوێ بچووک و کاڵ، نێوان گەڵاکان زۆر",
+   "urgent": "",
+   "treatment": "بە هێواشی بیبە شوێنێکی ڕووناکتر، نزیک پەنجەرە. لقە درێژەکان ببڕە.",
+   "tr": {
+    "en": [
+     "Too little light",
+     "Long weak stems, small pale new leaves, wide gaps between leaves",
+     "",
+     "Move it gradually to a brighter spot near a window. Trim the long stems."
+    ],
+    "ar": [
+     "قلة الضوء",
+     "سيقان طويلة ضعيفة وأوراق جديدة صغيرة باهتة ومسافات واسعة بينها",
+     "",
+     "انقلها تدريجياً إلى مكان أكثر إضاءة قرب نافذة. وقص السيقان الطويلة."
+    ],
+    "bad": [
+     "کێمیا ڕۆناهیێ",
+     "چەق درێژ و لاواز، بەلگێن نوی بچویک و کاڵ، ناڤبەرا بەلگان زێدە",
+     "",
+     "هێدی هێدی ببە جهەکێ ڕۆنتر، نێزیک پەنجەرێ. چەقێن درێژ ببڕە."
+    ],
+    "kmr": [
+     "Kêmbûna ronahiyê",
+     "Çiqên dirêj û lawaz, pelên nû biçûk û bêreng, navbera pelan fireh",
+     "",
+     "Hêdî hêdî bibe cihekî ronîtir, nêzîkî pencereyê. Çiqên dirêj bibire."
+    ]
+   }
+  },
+  {
+   "id": "sunburn",
+   "title": "سووتانی خۆر",
+   "signs": "پەڵەی سپی، قاوەیی یان وشک لەو لایەی کە خۆری لێ دەدات",
+   "urgent": "",
+   "treatment": "لە خۆری ڕاستەوخۆ دووری بخەرەوە. گەڵا زۆر سووتاوەکان لێبکەرەوە.",
+   "tr": {
+    "en": [
+     "Sunburn",
+     "Bleached, brown or dry patches on the side facing the sun",
+     "",
+     "Move it out of direct sun. Remove badly burnt leaves."
+    ],
+    "ar": [
+     "حروق الشمس",
+     "بقع باهتة أو بنية أو جافة في الجهة المواجهة للشمس",
+     "",
+     "أبعدها عن الشمس المباشرة. وأزل الأوراق المحترقة بشدة."
+    ],
+    "bad": [
+     "سۆتنا ڕۆژێ",
+     "پەلەیێن سپی، قەهوەیی یان هشک ل وی لایێ ڕۆژ لێ ددەت",
+     "",
+     "ژ ڕۆژا ڕاستەوخۆ دوور بکە. بەلگێن گەلەک سۆتی ژێڤەکە."
+    ],
+    "kmr": [
+     "Şewata tavê",
+     "Lekeyên spî, qehweyî an zuwa li aliyê ku tav lê dide",
+     "",
+     "Ji tava rasterast dûr bixe. Pelên pir şewitî jê bike."
+    ]
+   }
+  },
+  {
+   "id": "pests",
+   "title": "مێروو",
+   "signs": "مێرووی بچووک، تەنی وەک لۆکە، تۆڕی ورد یان مادەی لینج لەسەر گەڵا و لاسک",
+   "urgent": "ڕووەکەکە لە ڕووەکەکانی تر جیا بکەرەوە.",
+   "treatment": "گەڵاکان بە ئاوی شلەتێن و سابوونی نەرم بشۆ، بەتایبەت پشتیان. هەر هەفتە دووبارەی بکەرەوە. ئەگەر بەردەوام بوو دەرمانی دژە مێروو بەپێی نووسینی سەر پاکەتەکە بەکاربهێنە.",
+   "tr": {
+    "en": [
+     "Insect pests",
+     "Small insects, cottony tufts, fine webs or sticky residue on leaves and stems",
+     "Keep this plant apart from the others.",
+     "Wash the leaves with lukewarm water and mild soap, especially underneath. Repeat weekly. If they stay, use an insecticide as its label says."
+    ],
+    "ar": [
+     "الحشرات",
+     "حشرات صغيرة أو كتل قطنية أو خيوط دقيقة أو مادة لزجة على الأوراق والسيقان",
+     "اعزل النبتة عن النباتات الأخرى.",
+     "اغسل الأوراق بماء فاتر وصابون لطيف وخاصة من الأسفل. كرر أسبوعياً. إذا استمرت فاستخدم مبيداً حشرياً حسب التعليمات على العبوة."
+    ],
+    "bad": [
+     "مێروو",
+     "مێرووێن بچویک، تشتێن وەک لۆکێ، تۆڕێن هویر یان مادەیێن لینج ل سەر بەلگ و قورمان",
+     "ڕووەکی ژ ڕووەکێن دی جودا بکە.",
+     "بەلگان ب ئاڤا شلەتێن و سابوونا نەرم بشۆ، ب تایبەتی پشتا وان. هەر حەفتی دووبارە بکە. ئەگەر مان دەرمانێ دژی مێرووان ل دویڤ نڤیسینا سەر پاکێتێ بکار بینە."
+    ],
+    "kmr": [
+     "Kêzik",
+     "Kêzikên biçûk, tiştên mîna pembo, torên hûr an madeyên zeliqok li ser pel û qurman",
+     "Riwekê ji riwekên din veqetîne.",
+     "Pelan bi ava şîrgerm û sabûna nerm bişo, bi taybetî binê wan. Her hefte dubare bike. Heke man, dermanê dijî kêzikan li gorî nivîsa ser paketê bi kar bîne."
+    ]
+   }
+  },
+  {
+   "id": "spots",
+   "title": "پەڵەی قاوەیی یان ڕەش، یان کەڕوو",
+   "signs": "پەڵەی ڕەش یان قاوەیی (زۆرجار بە دەوری زەرد) یان تۆزی سپی لەسەر گەڵا",
+   "urgent": "ڕووەکەکە جیا بکەرەوە و ئاو لەسەر گەڵا مەڕێژە.",
+   "treatment": "گەڵا تووشبووەکان ببڕە، هەوای باشی بدەرێ و ئاودان کەم بکەرەوە. ئەگەر بڵاو بووەوە، دەرمانی دژە کەڕوو بەپێی نووسینی سەر پاکەتەکە بەکاربهێنە.",
+   "tr": {
+    "en": [
+     "Brown or black spots, or mould",
+     "Dark or brown spots (often with a yellow ring) or white powder on the leaves",
+     "Separate the plant and keep water off the leaves.",
+     "Cut off affected leaves, give good air flow and water less. If it spreads, use a fungicide as its label says."
+    ],
+    "ar": [
+     "بقع بنية أو سوداء أو فطريات",
+     "بقع داكنة أو بنية (غالباً بهالة صفراء) أو مسحوق أبيض على الأوراق",
+     "اعزل النبتة ولا ترش الماء على الأوراق.",
+     "قص الأوراق المصابة ووفر تهوية جيدة وقلل السقي. إذا انتشرت فاستخدم مبيداً فطرياً حسب التعليمات على العبوة."
+    ],
+    "bad": [
+     "پەلەیێن قەهوەیی یان ڕەش، یان کەڕوو",
+     "پەلەیێن ڕەش یان قەهوەیی (گەلەک جاران ب خەلەکەکا زەر) یان تۆزا سپی ل سەر بەلگان",
+     "ڕووەکی جودا بکە و ئاڤێ ل سەر بەلگان نەرێژە.",
+     "بەلگێن نەخۆش ببڕە، هەوایەکێ باش بدێ و ئاڤێ کێم بکە. ئەگەر بەلاڤ بوو، دەرمانێ دژی کەڕووێ ل دویڤ نڤیسینا سەر پاکێتێ بکار بینە."
+    ],
+    "kmr": [
+     "Lekeyên qehweyî an reş, an kufik",
+     "Lekeyên reş an qehweyî (pir caran bi xelekeke zer) an toza spî li ser pelan",
+     "Riwekê veqetîne û avê nerijîne ser pelan.",
+     "Pelên nexweş bibire, hewayeke baş bidê û avê kêm bike. Heke belav bû, dermanê dijî kufikê li gorî nivîsa ser paketê bi kar bîne."
+    ]
+   }
+  }
+ ]
 }
