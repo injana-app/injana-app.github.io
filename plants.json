@@ -2283,7 +2283,9 @@
    "followup_days": 14,
    "followup_note": "دوای ١٤ ڕۆژ سەیر بکە خونچەی نوێ دەرکەوتووە.",
    "toxic": true,
-   "photos": [],
+   "photos": [
+    "images/p28-my8luv2r.jpg"
+   ],
    "extra": [],
    "tr": {
     "en": [
