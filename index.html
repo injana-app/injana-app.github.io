@@ -503,7 +503,9 @@ fetch('plants.json',{cache:'no-store'}).then(r=>r.ok?r.json():0).then(d=>{
     GUIDE.plants.push({...q,untranslated:!(q.tr&&['ar','en','bad','kmr'].every(l=>goodRow(q.tr[l],8))),name_en:String(q.name_en||q.name_ku),name_scientific:String(q.name_scientific||''),followup_days:+q.followup_days||14,
       photos:Array.isArray(q.photos)?q.photos.filter(v=>typeof v==='string'):[],extra:(Array.isArray(q.extra)?q.extra:[]).filter(e=>e&&e.title&&e.signs&&e.treatment),tr});
   }
-  if(!adding&&(picked||found))render();
+  // the list on screen was drawn from the built-in copy: redraw it, without stealing focus from the search box
+  const list=document.getElementById('plist');
+  if(!adding&&(picked||found||ai))render();else if(list)list.innerHTML=plantList();
 }).catch(()=>{});
 // anonymous visit counter; on only when a GoatCounter code is set in config.js
 if(window.GOATCOUNTER&&/^[a-z0-9-]+$/i.test(window.GOATCOUNTER)){const c=document.createElement('script');c.async=true;c.src='https://gc.zgo.at/count.js';c.dataset.goatcounter=`https://${window.GOATCOUNTER}.goatcounter.com/count`;document.body.appendChild(c)}
