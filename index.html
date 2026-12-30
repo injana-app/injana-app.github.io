@@ -55,6 +55,8 @@ const CARE=[[7,12],[7,12],[2,10],[3,-5],[21,5],[14,10],[4,3],[7,5]];
 const GEO=[[36.19,44.01],[35.56,45.43],[36.87,42.99],[35.18,45.98]];
 let S={lang:'ckb',city:0,plants:[]},view='scan',askQuiz=false,adding=false,asking=null,wx=null,wxErr=false,saveErr=false;
 try{const d=JSON.parse(localStorage.getItem('injana'));if(d&&Array.isArray(d.plants))S=Object.assign(S,d)}catch(e){}
+// advertising links choose the language: ?lang=en
+{const l=new URLSearchParams(location.search).get('lang');if(['ckb','bad','kmr','ar','en'].includes(l)){S.lang=l;try{localStorage.setItem('injana',JSON.stringify(S))}catch(e){}}}
 function save(){try{localStorage.setItem('injana',JSON.stringify(S));saveErr=false}catch(e){saveErr=true}}
 const t=k=>T[S.lang][k];
 const LTR=()=>S.lang==='en'||S.lang==='kmr';
@@ -495,7 +497,7 @@ document.addEventListener('change',e=>{
   if(x.id==='shot'||x.id==='pickshot'){weak='';const f=x.files[0];
     if(f&&shots.length<5)shrink(f,1280).then(async url=>{if(!url){scanMsg='fail'}else{shots=[...shots,{url,blob:await(await fetch(url)).blob()}];found=null;ai=null;scanMsg='';weak=window.GEMINI_URL?await quality(url):''}render();if(url&&window.GEMINI_URL&&!busy&&!weak)diagnose()})}
   else if(x.dataset.q){ans[x.dataset.q]=x.value;verdict=null;render()}
-  else if(x.id==='lang'){found=null;ai=null;S.lang=x.value;save();adding=false;render()}
+  else if(x.id==='lang'){found=null;ai=null;S.lang=x.value;save();if(location.search)history.replaceState(null,'',location.pathname);adding=false;render()}
   else if(x.id==='city'){S.city=+x.value;save();load()}
   else if(x.name==='type')x.form.every.value=CARE[x.value][0];
 });
