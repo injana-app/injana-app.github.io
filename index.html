@@ -321,6 +321,7 @@ function quizView(){
 let shots=[],ans={},verdict=null,busy=false,found=null,scanMsg='',prefill='';
 const CAM='<svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.500 6H7l1.500-2h7L17 6h1.500A2.500 2.500 0 0 1 21 8.500v9a2.500 2.500 0 0 1-2.500 2.500h-13A2.500 2.500 0 0 1 3 17.500z"/><circle cx="12" cy="13" r="3.800"/></svg>';
 for(const [l,[better,info]] of Object.entries({ckb:['بۆ ئەنجامی وردتر ٥ وێنەی بەشە جیاجیاکان بگرە','تایبەتمەندی'],ar:['لنتيجة أدق التقط ٥ صور لأجزاء مختلفة','الخصوصية'],en:['For a better result, take 5 photos of different parts','Privacy'],bad:['بۆ ئەنجامەکێ هویرتر ٥ وێنەیێن پشکێن جودا بگرە','تایبەتمەندی'],kmr:['Ji bo encameke rasttir 5 wêneyên beşên cuda bigire','Nepenî']}))Object.assign(T[l],{better,info});
+for(const [l,[blur,dark,retake,anyway,...tipw]] of Object.entries({ckb:['وێنەکە لێڵە','وێنەکە تاریکە','دووبارە بیگرە','هەر بینێرە','نزیک','ڕووناک','پشتی گەڵا'],ar:['الصورة غير واضحة','الصورة معتمة','أعد التصوير','أرسلها على أي حال','قريب','مضيء','ظهر الورقة'],en:['The photo is blurry','The photo is too dark','Take it again','Send it anyway','Close up','Good light','Leaf underside'],bad:['وێنە لێڵە','وێنە تارییە','دووبارە بگرە','هەر بهنێرە','نێزیک','ڕۆن','پشتا بەلگی'],kmr:['Wêne ne zelal e','Wêne tarî ye','Dîsa bigire','Dîsa jî bişîne','Nêzîk','Ronahî','Pişta pelê']}))Object.assign(T[l],{blur,dark,retake,anyway,tipw});
 function scanView(){
   const key=window.PLANTNET_KEY;
   // only today's warning; the full list is on the weather tab
@@ -332,14 +333,17 @@ function scanView(){
   if(!key&&!G)return h+`<div class="card">${t('nokey')}</div>`+common();
   const shutter=small=>`<label class="shutter${small?' small':''}">${CAM}<span>${t(small?'more':'take')}</span><input id="shot" class="vh" type="file" accept="image/*" capture="environment"></label><label class="gallery">${t('gallery')}<input id="pickshot" class="vh" type="file" accept="image/*"></label>`;
   // first page: only the camera and the common problems
-  if(!shots.length)return h+(busy?'':shutter(false))+(scanMsg?`<div class="card due" role="alert">${t(scanMsg)}</div>`:'')+common();
+  const tips=`<div class="row tips" style="justify-content:center;gap:28px;text-align:center">${['🔍','☀️','🍃'].map((icon,i)=>`<div><div style="font-size:24px" aria-hidden="true">${icon}</div><div class="mut">${t('tipw')[i]}</div></div>`).join('')}</div>`;
+  if(!shots.length)weak='';
+  if(!shots.length)return h+(busy?'':shutter(false)+tips)+(scanMsg?`<div class="card due" role="alert">${t(scanMsg)}</div>`:'')+common();
   // result page
   h=`<button data-clear ${busy?'disabled':''} aria-label="${t('home')}" style="align-self:flex-start">${LTR()?'←':'→'} ${HOME}</button>`;
   h+=`<div class="row" style="flex-wrap:wrap;justify-content:center">${shots.map(x=>`<img class="thumb" style="width:72px;height:72px" src="${x.url}" alt="">`).join('')}</div>`;
   if(!G)h+=`<button class="btn" data-scan="id" ${busy?'disabled':''}>${t('idb')}</button>`;
   if(busy)h+=`<div class="card" role="status">${t('busy')}</div>`;
   if(scanMsg)h+=`<div class="card due" role="alert">${t(scanMsg)}${scanCode?` <span class="mut" dir="ltr">(${scanCode})</span>`:''}</div>`;
-  if(G&&!busy&&(scanMsg||(!ai&&!found&&!picked)))h+=`<button class="btn" data-scan="dis">${t('retry')}</button>`;
+  if(G&&weak&&!busy)h+=`<div class="card due weak" role="alert" style="display:flex;flex-direction:column;gap:8px;text-align:center"><div style="font-size:30px">${weak==='dark'?'🌑':'🌫️'}</div><b>${t(weak)}</b><button class="btn" data-retake>📷 ${t('retake')}</button><button data-anyway>${t('anyway')}</button></div>`;
+  if(G&&!weak&&!busy&&(scanMsg||(!ai&&!found&&!picked)))h+=`<button class="btn" data-scan="dis">${t('retry')}</button>`;
   if(found)h+=resultCards();
   if(ai)h+=aiView();
   if(shots.length<5&&!busy)h+=`<div class="mut better" style="text-align:center">📷 ${t('better')}</div>`+shutter(true);
@@ -434,12 +438,31 @@ async function load(){
   }
   if(!adding)render();
 }
+// a quick look at a photo before it is sent: too dark, or so blurred that no part of it has detail
+let weak='';
+const quality=url=>new Promise(res=>{
+  const im=new Image();
+  im.onload=()=>{try{
+    const k=480/Math.max(im.width,im.height),w=Math.max(8,Math.round(im.width*k)),h=Math.max(8,Math.round(im.height*k)),c=document.createElement('canvas');c.width=w;c.height=h;
+    const x=c.getContext('2d');x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data,g=new Float32Array(w*h);let sum=0;
+    for(let i=0;i<g.length;i++)sum+=g[i]=.299*d[4*i]+.587*d[4*i+1]+.114*d[4*i+2];
+    if(sum/g.length<50)return res('dark');
+    const n=new Float64Array(64),a=new Float64Array(64),b=new Float64Array(64);
+    for(let y=1;y<h-1;y++)for(let X=1;X<w-1;X++){const i=y*w+X,l=4*g[i]-g[i-1]-g[i+1]-g[i-w]-g[i+w],q=(y*8/h|0)*8+(X*8/w|0);n[q]++;a[q]+=l;b[q]+=l*l}
+    // judged by the detailed parts, so a sharp leaf on a soft or plain background passes
+    const v=[...n].map((m,q)=>m?b[q]/m-(a[q]/m)**2:0).sort((p,q)=>p-q);
+    res(v[58]<25?'blur':'');
+  }catch(e){res('')}};
+  im.onerror=()=>res('');im.src=url;
+});
 const shrink=(file,max=320)=>new Promise(res=>{
   const u=URL.createObjectURL(file),im=new Image();
   im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.75))};
   im.onerror=()=>{URL.revokeObjectURL(u);res('')};im.src=u;
 });
 document.addEventListener('click',e=>{
+  if(e.target.closest('[data-retake]')){shots=shots.slice(0,-1);weak='';render();return}
+  if(e.target.closest('[data-anyway]')){weak='';render();diagnose();return}
   const sh=e.target.closest('[data-share]');
   if(sh){
     const url='https://injana-app.github.io';
@@ -467,8 +490,8 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   const x=e.target;
-  if(x.id==='shot'||x.id==='pickshot'){const f=x.files[0];
-    if(f&&shots.length<5)shrink(f,1280).then(async url=>{if(!url){scanMsg='fail'}else{shots=[...shots,{url,blob:await(await fetch(url)).blob()}];found=null;ai=null;scanMsg=''}render();if(url&&window.GEMINI_URL&&!busy)diagnose()})}
+  if(x.id==='shot'||x.id==='pickshot'){weak='';const f=x.files[0];
+    if(f&&shots.length<5)shrink(f,1280).then(async url=>{if(!url){scanMsg='fail'}else{shots=[...shots,{url,blob:await(await fetch(url)).blob()}];found=null;ai=null;scanMsg='';weak=window.GEMINI_URL?await quality(url):''}render();if(url&&window.GEMINI_URL&&!busy&&!weak)diagnose()})}
   else if(x.dataset.q){ans[x.dataset.q]=x.value;verdict=null;render()}
   else if(x.id==='lang'){found=null;ai=null;S.lang=x.value;save();adding=false;render()}
   else if(x.id==='city'){S.city=+x.value;save();load()}
