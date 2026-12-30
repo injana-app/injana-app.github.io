@@ -208,16 +208,18 @@ function guideCard(id,focus,matched){
   return h;
 }
 let ai=null;
+// where the answer came from, as an icon; tapping it says it in words
+const source=db=>`<details class="src ${db?'db':'gemini'}"><summary aria-label="${t(db?'fromdb':'fromai')}" title="${t(db?'fromdb':'fromai')}" style="cursor:pointer;list-style:none;display:flex;justify-content:center;align-items:center;gap:6px;font-weight:700">${db?`<img src="${LOGO}" alt="${t('name')}" style="height:44px">`:'<span style="font-size:30px" aria-hidden="true">✨</span><span dir="ltr">Gemini</span>'}</summary><div class="mut" style="text-align:center">${t(db?'fromdb':'fromai')}</div></details>`;
 function aiView(){
   if(!ai.is_plant)return `<div class="card ai">${t('noplant')}</div>`;
   const low=ai.confidence==='low'?`<div class="card">${t('low')}</div>`:'';
   const saw=ai.signs?`<div class="mut">${t('seen2')} ${esc(ai.signs)}</div>`:'';
   const [id,ex]=String(ai.match||'').split(':'),p=id&&byId(id),e=p&&ex&&(p.extra||[]).find(v=>v.id===ex);
-  if(p&&(!ex||e))return low+`<div class="card ai"><b>${t('fromdb')}</b>${saw}</div>`+guideCard(p.id,e&&e.id,true);
+  if(p&&(!ex||e))return low+`<div class="card ai">${source(true)}${saw}</div>`+guideCard(p.id,e&&e.id,true);
   const gen=id==='g'&&(GUIDE.general||[]).find(v=>v.id===ex);
-  if(gen)return low+`<div class="card ai"><b>${t('fromdb')}</b>${saw}</div>`+generalCard(gen)+checkCard();
+  if(gen)return low+`<div class="card ai">${source(true)}${saw}</div>`+generalCard(gen)+checkCard();
   if(ai.healthy)return low+`<div class="card ai verdict healthy">${t('aiok')}</div>${saw}`;
-  return low+`<div class="card ai" style="display:flex;flex-direction:column;gap:8px"><b>${t('fromai')}</b><h2 style="margin:0">${esc(ai.plant||'')}</h2>${ai.problem?`<div>${t('maybe')} <b>${esc(ai.problem)}</b></div>`:''}${saw}<ul style="margin:0;padding-inline-start:20px">${[].concat(ai.advice||[]).slice(0,4).map(v=>`<li>${esc(v)}</li>`).join('')}</ul><div class="due">${t('warnai')}</div></div>`+checkCard();
+  return low+`<div class="card ai" style="display:flex;flex-direction:column;gap:8px">${source(false)}<h2 style="margin:0">${esc(ai.plant||'')}</h2>${ai.problem?`<div>${t('maybe')} <b>${esc(ai.problem)}</b></div>`:''}${saw}<ul style="margin:0;padding-inline-start:20px">${[].concat(ai.advice||[]).slice(0,4).map(v=>`<li>${esc(v)}</li>`).join('')}</ul><div class="due">${t('warnai')}</div></div>`+checkCard();
 }
 const toResult=()=>{const c=document.querySelector('.card.ai,.card.guide');if(c)c.scrollIntoView({block:'start'})};
 let scanCode='';
@@ -227,8 +229,7 @@ async function diagnose(){
   const mine=shots;busy=true;ai=null;found=null;picked=0;query='';ready=0;scanMsg='';ans={};verdict=null;render();
   let out=null,msg='';
   try{
-    // the three newest photos
-    const r=await timed(window.GEMINI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:S.lang,images:mine.slice(-3).map(x=>x.url.split(',')[1])})},window.AI_TIMEOUT||45000);
+    const r=await timed(window.GEMINI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:S.lang,images:mine.slice(-5).map(x=>x.url.split(',')[1])})},window.AI_TIMEOUT||45000);
     if(r.status===429)msg='limit';else if(!r.ok)msg='fail';else out=await r.json();
     if(!r.ok)scanCode=String(r.status);
   }catch(e){msg='fail';scanCode=e&&e.name==='AbortError'?'timeout':'network'}
@@ -319,6 +320,7 @@ function quizView(){
 }
 let shots=[],ans={},verdict=null,busy=false,found=null,scanMsg='',prefill='';
 const CAM='<svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.500 6H7l1.500-2h7L17 6h1.500A2.500 2.500 0 0 1 21 8.500v9a2.500 2.500 0 0 1-2.500 2.500h-13A2.500 2.500 0 0 1 3 17.500z"/><circle cx="12" cy="13" r="3.800"/></svg>';
+for(const [l,[better,info]] of Object.entries({ckb:['بۆ ئەنجامی وردتر ٥ وێنەی بەشە جیاجیاکان بگرە','تایبەتمەندیی وێنەکان'],ar:['لنتيجة أدق التقط ٥ صور لأجزاء مختلفة','خصوصية الصور'],en:['For a better result, take 5 photos of different parts','Photo privacy'],bad:['بۆ ئەنجامەکێ هویرتر ٥ وێنەیێن پشکێن جودا بگرە','تایبەتمەندیا وێنەیان'],kmr:['Ji bo encameke rasttir 5 wêneyên beşên cuda bigire','Nepeniya wêneyan']}))Object.assign(T[l],{better,info});
 function scanView(){
   const key=window.PLANTNET_KEY;
   // only today's warning; the full list is on the weather tab
@@ -328,21 +330,21 @@ function scanView(){
   const G=window.GEMINI_URL;
   const common=()=>`<h2>${t('commonH')}</h2>`+picker()+(askQuiz?quizView():`<button data-quiz>${Q[S.lang].title}</button>`);
   if(!key&&!G)return h+`<div class="card">${t('nokey')}</div>`+common();
-  h+=`<div class="mut" style="text-align:center">${t('tips')}</div>`;
-  if(shots.length<5&&!busy)h+=`<label class="shutter${shots.length?' small':''}">${CAM}<span>${t(shots.length?'more':'take')}</span><input id="shot" class="vh" type="file" accept="image/*" capture="environment"></label><label class="gallery">${t('gallery')}<input id="pickshot" class="vh" type="file" accept="image/*"></label>`;
-  // the photo leaves the phone as soon as it is taken, so say where it goes next to the camera
-  if(G)h+=`<div class="mut" style="text-align:center">${t('sentg')}</div>`;
-  if(shots.length){
-    h+=`<div class="row" style="flex-wrap:wrap;justify-content:center">${shots.map(x=>`<img class="thumb" style="width:96px;height:96px" src="${x.url}" alt="">`).join('')}<button data-clear ${busy?'disabled':''}>${t('clear')}</button></div>`;
-    if(!G)h+=`<button class="btn" data-scan="id" ${busy?'disabled':''}>${t('idb')}</button>`;
-    else if(scanMsg&&!busy)h+=`<button class="btn" data-scan="dis">${t('retry')}</button>`;
-  }
+  const shutter=small=>`<label class="shutter${small?' small':''}">${CAM}<span>${t(small?'more':'take')}</span><input id="shot" class="vh" type="file" accept="image/*" capture="environment"></label><label class="gallery">${t('gallery')}<input id="pickshot" class="vh" type="file" accept="image/*"></label>`;
+  // first page: only the camera and the common problems
+  if(!shots.length)return h+(busy?'':shutter(false))+(scanMsg?`<div class="card due" role="alert">${t(scanMsg)}</div>`:'')+common();
+  // result page
+  h=`<button data-clear ${busy?'disabled':''} aria-label="${t('home')}" style="align-self:flex-start">${LTR()?'←':'→'} ${HOME}</button>`;
+  h+=`<div class="row" style="flex-wrap:wrap;justify-content:center">${shots.map(x=>`<img class="thumb" style="width:72px;height:72px" src="${x.url}" alt="">`).join('')}</div>`;
+  if(!G)h+=`<button class="btn" data-scan="id" ${busy?'disabled':''}>${t('idb')}</button>`;
   if(busy)h+=`<div class="card" role="status">${t('busy')}</div>`;
   if(scanMsg)h+=`<div class="card due" role="alert">${t(scanMsg)}${scanCode?` <span class="mut" dir="ltr">(${scanCode})</span>`:''}</div>`;
+  if(G&&!busy&&(scanMsg||(!ai&&!found&&!picked)))h+=`<button class="btn" data-scan="dis">${t('retry')}</button>`;
   if(found)h+=resultCards();
   if(ai)h+=aiView();
+  if(shots.length<5&&!busy)h+=`<div class="mut better" style="text-align:center">📷 ${t('better')}</div>`+shutter(true);
   h+=common();
-  return h+`<div class="mut">${t('sent')}</div><a class="mut" href="https://plantnet.org/" dir="ltr">Powered by Pl@ntNet</a>`;
+  return h+`<details class="info"><summary aria-label="${t('info')}" title="${t('info')}" style="cursor:pointer;list-style:none;font-size:22px;text-align:center">ⓘ</summary><div class="mut">${t('sentg')}</div><div class="mut">${t('sent')}</div></details><a class="mut" href="https://plantnet.org/" dir="ltr" style="text-align:center">Powered by Pl@ntNet</a>`;
 }
 async function scan(){
   const mine=shots;busy=true;found=null;picked=0;query='';ready=0;scanMsg='';ans={};verdict=null;render();
@@ -464,7 +466,9 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   const x=e.target;
-  if(x.id==='shot'||x.id==='pickshot'){const f=x.files[0];if(f&&shots.length<5)shrink(f,1280).then(async url=>{if(!url){scanMsg='fail'}else{shots=[...shots,{url,blob:await(await fetch(url)).blob()}];found=null;ai=null;scanMsg=''}render();if(url&&window.GEMINI_URL&&!busy)diagnose()})}
+  if(x.id==='shot'||x.id==='pickshot'){const f=x.files[0];// said once, before the first photo leaves the phone
+    if(f&&window.GEMINI_URL&&!S.okGoogle){if(!confirm(t('sentg')+'\n\n'+t('sent'))){x.value='';return}S.okGoogle=1;save()}
+    if(f&&shots.length<5)shrink(f,1280).then(async url=>{if(!url){scanMsg='fail'}else{shots=[...shots,{url,blob:await(await fetch(url)).blob()}];found=null;ai=null;scanMsg=''}render();if(url&&window.GEMINI_URL&&!busy)diagnose()})}
   else if(x.dataset.q){ans[x.dataset.q]=x.value;verdict=null;render()}
   else if(x.id==='lang'){found=null;ai=null;S.lang=x.value;save();adding=false;render()}
   else if(x.id==='city'){S.city=+x.value;save();load()}
