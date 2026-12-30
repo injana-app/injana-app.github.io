@@ -179,7 +179,7 @@ const goodRow=(r,n)=>Array.isArray(r)&&r.length===n&&r.every(v=>typeof v==='stri
 // a problem that any plant can have (plants.json "general"), in the chosen language or Sorani
 function generalCard(x){
   const e=exLocal(x),part=(h,v)=>v?`<div><b>${h}</b><div>${esc(v)}</div></div>`:'';
-  return `<div class="card result" style="display:flex;flex-direction:column;gap:10px" ${e.local?'':'dir="rtl"'}>${ai.plant?`<div class="mut">${esc(ai.plant)}</div>`:''}<h2 style="margin:0">${esc(e.title)}</h2>${e.urgent?`<div class="urgent" style="${URG}"><b>🚨 ${t('urgent')}</b><div>${esc(e.urgent)}</div></div>`:''}${part(t('treat'),e.treatment)}${part(t('signs'),e.signs)}</div>`;
+  return `<div class="card result" style="display:flex;flex-direction:column;gap:10px" ${e.local?'':'dir="rtl"'}>${ai.plant&&!/general|any plant|گشت|عام|gişt/i.test(ai.plant)?`<div class="mut">${esc(ai.plant)}</div>`:''}<h2 style="margin:0">${esc(e.title)}</h2>${e.urgent?`<div class="urgent" style="${URG}"><b>🚨 ${t('urgent')}</b><div>${esc(e.urgent)}</div></div>`:''}${part(t('treat'),e.treatment)}${part(t('signs'),e.signs)}</div>`;
 }
 function guideCard(id,focus,matched){
   const p=byId(id),x=info(p),part=(h,v)=>v?`<div><b>${h}</b><div>${esc(v)}</div></div>`:'';
