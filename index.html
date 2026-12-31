@@ -349,7 +349,7 @@ function scanView(){
   if(found)h+=resultCards();
   if(ai)h+=aiView();
   // one line under every answer, ours or Gemini's
-  if(!busy&&!weak)h+=`<div class="card better" style="text-align:center">📷 ${t('better')} <a class="ask" href="https://ig.me/m/enjanagull" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline">💬 ${t('warnai')}</a></div>`;
+  if(!busy&&!weak)h+=`<div class="card better" style="text-align:center">📷 ${t('better')} <a class="ask" href="https://www.instagram.com/enjanagull" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline">💬 ${t('warnai')}</a></div>`;
   if(shots.length<5&&!busy)h+=shutter(true);
   h+=common();
   return h+`<a class="mut" href="https://plantnet.org/" dir="ltr" style="text-align:center">Powered by Pl@ntNet</a>`;
@@ -393,7 +393,7 @@ function render(){
   }else if(view==='weather'){
     b+=`<label>${t('city')}<select id="city">${t('cities').map((c,i)=>`<option value="${i}">${c}</option>`).join('')}</select></label>`+alerts()+`<div class="mut" dir="ltr">Weather data from <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Daily values calculated by Injana.</div>`;
   }
-  if(!adding)b+=`<a href="https://ig.me/m/enjanagull" target="_blank" rel="noopener" data-fb style="display:block;text-align:center;margin:24px 0 8px;padding:12px;border:1px solid currentColor;border-radius:12px;color:inherit;text-decoration:none">${t('fb')}</a>`;
+  if(!adding)b+=`<a href="https://www.instagram.com/enjanagull" target="_blank" rel="noopener" data-fb style="display:block;text-align:center;margin:24px 0 8px;padding:12px;border:1px solid currentColor;border-radius:12px;color:inherit;text-decoration:none">${t('fb')}</a>`;
   if(!adding)b+=`<details ontoggle="if(this.open)this.querySelector('svg').scrollIntoView({block:'center'})" style="margin:8px 0;text-align:center"><summary style="padding:12px;border:1px solid currentColor;border-radius:12px;cursor:pointer;list-style:none">${t('share')}</summary>${QR}<div class="mut">${t('scanme')}</div><button class="btn" data-share>${t('send')}</button></details>`;
   if(!adding){
     const ad=(k,href,bg,extra)=>`<a data-ad="${k}" href="${href}"${extra} style="display:block;text-align:center;margin:12px 0;padding:16px;border-radius:18px;background:${bg};color:#fff;text-decoration:none"><b style="display:block;font-size:20px">${t(k+'T')}</b><span style="display:block;margin:4px 0 8px">${t(k+'D')}</span><span style="color:#B7E45A;font-weight:700">${t(k+'C')}</span></a>`;
