@@ -52,13 +52,13 @@ function set(L){if(!D.P[L])L='ckb';const i=['ckb','ar','en'].indexOf(L),h=docume
 document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=D.T[e.dataset.t][i]);imgs.forEach(e=>e.src=D.S[L][e.dataset.s]);
 document.getElementById('chips').replaceChildren(...D.P[L].map(n=>Object.assign(document.createElement('span'),{textContent:n})));
 document.getElementById('lang').value=L;draw()}
-let P=[];
+let P=[],TR={};fetch('i18n.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{TR=j;draw()}).catch(()=>{});
 function draw(){const L=document.documentElement.lang,i=['ckb','ar','en'].indexOf(L),el=(n,x)=>Object.assign(document.createElement(n),x);
 document.getElementById('soon').hidden=P.length>0;
 document.getElementById('feed').replaceChildren(...P.map(p=>{const c=el('article',{className:'step',id:'p-'+p.id});c.dir='auto';
 if(/^(img[/][a-z0-9-]+[.]jpg|https:[/][/]commons[.]wikimedia[.]org[/]wiki[/]Special:FilePath[/][^ ]+)$/.test(p.image))c.append(el('img',{src:p.image,alt:'',loading:'lazy'}));
 const b=el('button',{className:'send',textContent:'📤 '+D.T.share[i]});b.onclick=()=>{const u=location.origin+location.pathname+'#p-'+p.id;if(navigator.share)navigator.share({title:p.title,url:u}).catch(()=>{});else navigator.clipboard.writeText(u)};
-c.append(el('h3',{textContent:p.title}),el('small',{textContent:p.date}),el('p',{textContent:p.body}),b);return c}))}
+const x=(TR[p.id]&&TR[p.id][L])||p;c.append(el('h3',{textContent:x.title}),el('small',{textContent:p.date}),el('p',{textContent:x.body}),b);return c}))}
 const T0=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Baghdad'}),due=l=>l.filter(p=>!(p.date>T0)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 fetch('posts.json',{cache:'no-store'}).then(r=>r.json()).then(l=>{P=due(l);draw();if(location.hash){const e=document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView()}}).catch(()=>draw());
 document.getElementById('lang').onchange=e=>set(e.target.value);
