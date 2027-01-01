@@ -65,9 +65,9 @@ $('f').onsubmit=async e=>{
   try{
     const old=editing,id=old?old.id:Date.now().toString(36),file=$('img').files[0];let image=old?old.image:'';
     if(file){image='img/'+id+(old?'-'+Date.now().toString(36):'')+'.jpg';await gh(image,{method:'PUT',body:JSON.stringify({message:'Post image',content:await small(file)})})}
-    const u=$('src').value.trim();let sources=/^https:\/\//.test(u)?[{t:new URL(u).hostname.replace(/^www\./,''),u}]:[];
+    const extra=file?{credit:null}:{};const u=$('src').value.trim();let sources=/^https:\/\//.test(u)?[{t:new URL(u).hostname.replace(/^www\./,''),u}]:[];
     if(old&&u===(old.sources?.[0]?.u||''))sources=old.sources||[];
-    const fields={cat:$('cat').value,sources,title:$('title').value.trim(),body:$('body').value.trim(),image};
+    const fields={cat:$('cat').value,sources,title:$('title').value.trim(),body:$('body').value.trim(),image,...extra};
     if(old){
       await write(l=>{if(!l.some(x=>x.id===id))throw 'gone';return l.map(x=>x.id===id?{...x,...fields}:x)},'Edit post');
       stop();say('✅ گۆڕانکارییەکان پاشەکەوت کران. دوای ١–٢ خولەک دەردەکەون.');

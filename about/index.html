@@ -37,7 +37,7 @@ footer{text-align:center;padding:24px 16px 40px;color:var(--mut);font-size:13px}
 const C={all:'هەمووی',news:'هەواڵ و توێژینەوە',care:'بەخێوکردن',health:'نەخۆشی و پاراستن',design:'دیزاینی ماڵ',arrange:'ڕێکخستنی گوڵ'},I={news:'🔬',care:'🪴',health:'🐞',design:'🛋️',arrange:'🌿'};
 const el=(n,cls,text)=>{const e=document.createElement(n);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const cat=p=>I[p.cat]?p.cat:'care';
-function art(p){if(/^img[/][a-z0-9]+[.]jpg$/.test(p.image)){const i=el('img','art');i.src=p.image;i.alt='';return i}return el('div','art '+cat(p),I[cat(p)])}
+function art(p){if(/^(img[/][a-z0-9-]+[.]jpg|https:[/][/]commons[.]wikimedia[.]org[/]wiki[/]Special:FilePath[/][^ ]+)$/.test(p.image)){const i=el('img','art');i.src=p.image;i.alt='';i.loading='lazy';return i}return el('div','art '+cat(p),I[cat(p)])}
 // post text with clickable web addresses and Injana Gul mentions; built from text nodes only
 function rich(t){const d=el('div','text'),re=/(https:[/][/][^\s<>"]+|#?ئینجانە[ ‌_]?گوڵ|@enjanagull)/g;
   String(t).split(re).forEach((x,i)=>{if(!(i%2)){d.append(x);return}const a=el('a','lnk',x);a.href=x.startsWith('https://')?x:'https://www.instagram.com/enjanagull';a.target='_blank';a.rel='noopener';d.append(a)});return d}
@@ -54,7 +54,7 @@ function draw(){
     const s=el('button','','📤 ناردن');s.onclick=()=>{const u=location.href;if(navigator.share)navigator.share({title:post.title,url:u}).catch(()=>{});else navigator.clipboard.writeText(u).then(()=>{s.textContent='لینکەکە کۆپی کرا'})};
     const ad=el('a','mini');ad.href='https://www.instagram.com/enjanagull';ad.target='_blank';ad.rel='noopener';
     ad.append(el('b','','🌷 ئینجانە گوڵ'),el('div','','ماڵێک بۆ ناوازەترین گوڵ و ئینجانە و جوانکاری'),el('span','','سەردانی ئینستاگراممان بکە @enjanagull ←'));
-    b.append(s,ad);a.append(art(post),b);m.replaceChildren(a);document.title=post.title+' — ئینجانە';scrollTo(0,document.querySelector('nav').offsetTop);return;
+    b.append(s,ad);if(post.credit){const c=el('a','',null);c.href=post.credit.u;c.target='_blank';c.rel='noopener';c.dir='ltr';c.textContent='📷 '+post.credit.t;c.style.cssText='display:block;font-size:12px;opacity:.7;margin-bottom:10px';b.prepend(c)}a.append(art(post),b);m.replaceChildren(a);document.title=post.title+' — ئینجانە';scrollTo(0,document.querySelector('nav').offsetTop);return;
   }
   const list=P.filter(p=>f==='all'||cat(p)===f),g=el('div','grid');
   g.append(...list.map(p=>{const a=el('a','card'),i=el('div','in');a.href='#p-'+p.id;a.dir='auto';i.append(el('div','tag',C[cat(p)]),el('h3','',p.title),el('p','',p.body));a.append(art(p),i);return a}));

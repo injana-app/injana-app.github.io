@@ -56,7 +56,7 @@ let P=[];
 function draw(){const L=document.documentElement.lang,i=['ckb','ar','en'].indexOf(L),el=(n,x)=>Object.assign(document.createElement(n),x);
 document.getElementById('soon').hidden=P.length>0;
 document.getElementById('feed').replaceChildren(...P.map(p=>{const c=el('article',{className:'step',id:'p-'+p.id});c.dir='auto';
-if(/^img[/][a-z0-9]+[.]jpg$/.test(p.image))c.append(el('img',{src:p.image,alt:'',loading:'lazy'}));
+if(/^(img[/][a-z0-9-]+[.]jpg|https:[/][/]commons[.]wikimedia[.]org[/]wiki[/]Special:FilePath[/][^ ]+)$/.test(p.image))c.append(el('img',{src:p.image,alt:'',loading:'lazy'}));
 const b=el('button',{className:'send',textContent:'📤 '+D.T.share[i]});b.onclick=()=>{const u=location.origin+location.pathname+'#p-'+p.id;if(navigator.share)navigator.share({title:p.title,url:u}).catch(()=>{});else navigator.clipboard.writeText(u)};
 c.append(el('h3',{textContent:p.title}),el('small',{textContent:p.date}),el('p',{textContent:p.body}),b);return c}))}
 const T0=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Baghdad'}),due=l=>l.filter(p=>!(p.date>T0)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
