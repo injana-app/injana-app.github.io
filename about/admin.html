@@ -43,7 +43,7 @@ function edit(p){
 }
 function draw(){
   $('list').replaceChildren(...posts.map(p=>{const d=document.createElement('div');d.className='card';d.style.marginTop='10px';
-    const h=document.createElement('b');h.textContent=p.title;const s=document.createElement('div');s.textContent=p.date;
+    const h=document.createElement('b');h.textContent=p.title;const s=document.createElement('div');s.textContent=p.date+(p.date>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Baghdad'})?' ⏳ هێشتا دەرنەکەوتووە':'');
     const b=document.createElement('button');b.className='del';b.textContent='سڕینەوە';
     b.onclick=async()=>{if(!confirm('دڵنیایت دەیسڕیتەوە؟'))return;try{await write(l=>l.filter(x=>x.id!==p.id),'Delete post');if(editing?.id===p.id)stop();say('سڕایەوە.')}catch(e){say(why(e))}};
     const ed=document.createElement('button');ed.className='edit';ed.textContent='✏️ دەستکاری';ed.onclick=()=>edit(p);

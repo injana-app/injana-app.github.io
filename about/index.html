@@ -61,7 +61,8 @@ function draw(){
   m.replaceChildren(list.length?g:el('p','',loaded?'بەم زووانە بابەتی نوێ دادەنێین 🌿':'…'));
 }
 addEventListener('hashchange',draw);draw();
-fetch('posts.json',{cache:'no-store'}).then(r=>r.json()).then(l=>{P=l}).catch(()=>{}).finally(()=>{loaded=true;draw()});
+const T0=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Baghdad'}),due=l=>l.filter(p=>!(p.date>T0)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+fetch('posts.json',{cache:'no-store'}).then(r=>r.json()).then(l=>{P=due(l)}).catch(()=>{}).finally(()=>{loaded=true;draw()});
 </script>
 <script src="../config.js"></script><script>if(/^[a-z0-9-]+$/i.test(window.GOATCOUNTER||"")){const s=document.createElement("script");s.async=true;s.dataset.goatcounter=`https://${window.GOATCOUNTER}.goatcounter.com/count`;s.src="https://gc.zgo.at/count.js";document.head.appendChild(s)}</script>
 </body></html>

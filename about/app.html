@@ -59,7 +59,8 @@ document.getElementById('feed').replaceChildren(...P.map(p=>{const c=el('article
 if(/^img[/][a-z0-9]+[.]jpg$/.test(p.image))c.append(el('img',{src:p.image,alt:'',loading:'lazy'}));
 const b=el('button',{className:'send',textContent:'📤 '+D.T.share[i]});b.onclick=()=>{const u=location.origin+location.pathname+'#p-'+p.id;if(navigator.share)navigator.share({title:p.title,url:u}).catch(()=>{});else navigator.clipboard.writeText(u)};
 c.append(el('h3',{textContent:p.title}),el('small',{textContent:p.date}),el('p',{textContent:p.body}),b);return c}))}
-fetch('posts.json',{cache:'no-store'}).then(r=>r.json()).then(l=>{P=l;draw();if(location.hash){const e=document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView()}}).catch(()=>draw());
+const T0=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Baghdad'}),due=l=>l.filter(p=>!(p.date>T0)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+fetch('posts.json',{cache:'no-store'}).then(r=>r.json()).then(l=>{P=due(l);draw();if(location.hash){const e=document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView()}}).catch(()=>draw());
 document.getElementById('lang').onchange=e=>set(e.target.value);
 try{const s=JSON.parse(localStorage.getItem('injana'));if(s&&s.lang)set(s.lang)}catch(e){}
 </script><script src="../config.js"></script><script>if(/^[a-z0-9-]+$/i.test(window.GOATCOUNTER||"")){const s=document.createElement("script");s.async=true;s.dataset.goatcounter=`https://${window.GOATCOUNTER}.goatcounter.com/count`;s.src="https://gc.zgo.at/count.js";document.head.appendChild(s)}</script></body></html>
