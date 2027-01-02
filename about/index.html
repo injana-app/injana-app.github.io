@@ -51,7 +51,7 @@ let P=[],loaded=false;
 function draw(){
   const h=decodeURIComponent(location.hash.slice(1)),m=document.getElementById('main'),post=h.startsWith('p-')&&P.find(p=>'p-'+p.id===h),f=C[h]&&h!=='all'?h:'all';
   document.getElementById('cats').replaceChildren(...Object.keys(C).map(k=>{const a=el('a','',C[k]);a.href='#'+k;if(!post&&k===f)a.setAttribute('aria-current','page');return a}));
-  const lib=el('a','',t('lib'));lib.href='plants.html';document.getElementById('cats').prepend(lib);
+  const lib=el('a','',t('lib'));lib.href='plants.html?lang='+L;document.getElementById('cats').prepend(lib);
   if(post){
     const a=el('article'),b=el('div','body');a.dir='auto';
     const x=tx(post);b.append(el('div','tag',C[cat(post)]),el('h1','',x.title),el('small','',post.date),rich(x.body));
